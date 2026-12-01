@@ -253,6 +253,7 @@ body:has(.drill) {
 }
 
 /* ───────── 著者記事の本文（Markdown から作る） ───────── */
+.article-body { overflow-wrap: break-word; } /* 「、.claude/…」のように改行できない並びが、狭い画面ではみ出さないように */
 .article-body > * + * { margin-top: 1rem; }
 .article-body h2 { margin-top: 3rem; padding-left: 0.75rem; border-left: 4px solid var(--d-ink); font-size: 1.25rem; font-weight: 700; scroll-margin-top: 4rem; }
 .article-body h3 { margin-top: 2rem; font-size: 1.05rem; font-weight: 700; }

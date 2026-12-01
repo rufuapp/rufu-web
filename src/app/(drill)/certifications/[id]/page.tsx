@@ -6,6 +6,7 @@ import { getStudyTopic } from '@/content/study-topics';
 import { questionIdsBySet, questionSetsForCertification, topicsForCertification } from '@/content/catalog';
 import { SITE_NAME } from '@/content/site';
 import { examPointsFor } from '@/content/exam-points';
+import { getReader, toKanjiNumber } from '@/lib/readers';
 import { Breadcrumb, ExternalLink, ResourceList, SubTitle, TrackLabel } from '@/components/quiz/ui';
 
 export function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function CertificationPage({ params }: { params: Promise<{ 
   const ids = questionIdsBySet();
   const hasWeights = cert.outline.some((o) => o.weight !== undefined);
   const points = examPointsFor(cert.id);
+  const reader = getReader(cert.id);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
@@ -55,11 +57,21 @@ export default async function CertificationPage({ params }: { params: Promise<{ 
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0 [&>h3:first-child]:mt-0">
-          {points && (
-            <Link href={`/certifications/${cert.id}/points`} className="box mb-8 block p-5 hover:border-ink">
-              <span className="font-bold">この資格で押さえる論点（{points.points.length}）</span>
-              <span className="mt-1 block text-sm text-muted">試験に向けて押さえておきたい知識を、論点ごとに、覚えること・解説・よくある誤解でまとめています。</span>
-            </Link>
+          {(reader || points) && (
+            <div className="mb-8 space-y-3">
+              {reader && (
+                <Link href={`/certifications/${cert.id}/reader`} className="box block p-5 hover:border-ink">
+                  <span className="font-bold">この資格の読本（全{toKanjiNumber(reader.chapters.length)}章）</span>
+                  <span className="mt-1 block text-sm text-muted">試験対策で学んだことを、章立てで通して読める形にまとめています。各章の終わりに「この章のまとめ」があります。</span>
+                </Link>
+              )}
+              {points && (
+                <Link href={`/certifications/${cert.id}/points`} className="box block p-5 hover:border-ink">
+                  <span className="font-bold">この資格で押さえる論点（{points.points.length}）</span>
+                  <span className="mt-1 block text-sm text-muted">試験に向けて押さえておきたい知識を、論点ごとに、覚えること・解説・よくある誤解でまとめています。</span>
+                </Link>
+              )}
+            </div>
           )}
           <SubTitle>どのような資格か</SubTitle>
           {cert.description.map((p) => (
