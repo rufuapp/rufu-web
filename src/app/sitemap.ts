@@ -5,6 +5,7 @@ import { CERTIFICATIONS } from '@/content/certifications';
 import { EXAM_POINT_SETS } from '@/content/exam-points';
 import { HANDSON_GUIDES } from '@/content/handson';
 import { getArticles } from '@/lib/articles';
+import { getReaderCertIds } from '@/lib/readers';
 import { QUESTION_SETS } from '@/content/question-sets';
 import { STUDY_TOPICS } from '@/content/study-topics';
 import { SITE_URL as BASE_URL } from '@/lib/site-url';
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     ...EXAM_POINT_SETS.map((s) => ({ url: `${BASE_URL}/certifications/${s.certId}/points`, changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...getReaderCertIds().map((id) => ({ url: `${BASE_URL}/certifications/${id}/reader`, changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...STUDY_TOPICS.map((t) => ({
       url: `${BASE_URL}/study/${t.id}`,
       changeFrequency: 'monthly' as const,

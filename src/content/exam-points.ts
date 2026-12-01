@@ -31,7 +31,7 @@ const CLAUDE_DOCS = 'https://platform.claude.com/docs/en';
 export const EXAM_POINT_SETS: ExamPointSet[] = [
   {
     certId: 'claude-certified-developer-foundations',
-    checkedOn: '2026年10月8日〜11月21日',
+    checkedOn: '2026年10月8日〜12月1日',
     points: [
       {
         id: 'tool-description',
@@ -443,7 +443,8 @@ export const EXAM_POINT_SETS: ExamPointSet[] = [
           'PreToolUse が返せる判断は allow・deny・ask・defer の4つ',
           'deny: 人の判断なしに必ず止める（絶対に実行させない操作に使う）',
           'ask: 人の承認を挟む（審査すれば実行してよい操作に使う）',
-          'defer: フックは判断せず、ふだんの許可の流れ（設定の権限など）に任せる',
+          'defer: 実行せずにターンを終え、claude -p を呼び出したアプリが後で再開できるようにする（-p で動かすときだけ有効。対話のセッションでは無視される）',
+          'フックが判断を返さない（終了コード 0 で何も出さない）ときは、ふだんの許可の流れ（設定の権限など）に進む。黙っているだけでは、許可にも拒否にもならない',
           '「止める（執行）」はフック、「記録して異常に気づく（検知）」は監視やログ。役割を混ぜない',
         ],
         explanation: [
@@ -455,7 +456,9 @@ export const EXAM_POINT_SETS: ExamPointSet[] = [
           '「システムプロンプトに大きな字で警告を書く」: 助言にすぎず、モデルが従う保証はありません。',
           '「すべてのツールで自動モードをやめる」: 正しい自動化まで失われ、最初に取る最小の対策ではありません。',
           '「PostToolUse で後から取り消す」: 実行の後に動くので、決済はもう行われています。取り消せるとも限りません。',
-          '「絶対に止めたい操作に ask や defer を使う」: ask は人が承認すれば、defer はふだんの許可の流れ次第で、実行されることがあります。',
+          '「絶対に止めたい操作に ask を使う」: 人が承認すると実行できてしまいます。',
+          '「defer は、判断をふだんの許可の流れに任せる値」: それは判断を返さないときの動きです。defer は、ツールを実行せずにターンを終え、後で再開するための値です。',
+          '「フックが何も返さなければ、安全のために止まる」: 止まりません。ふだんの許可の流れに進みます。止めたいなら deny を返します。',
           '「アクセスログや監視に承認を強制させる」: ログや監視は検知の仕組みで、実行の前に止めることはできません。',
         ],
         basicsIds: ['claude-code-for-teams'],
@@ -489,10 +492,10 @@ export const EXAM_POINT_SETS: ExamPointSet[] = [
         title: 'Amazon Bedrock では、使う入口によってクライアントとモデル ID の書き方が違う',
         area: 'Claude API',
         keyPoints: [
-          '新しい「Claude in Amazon Bedrock」（Opus 4.7 以降）: AnthropicBedrockMantle クライアント、ID は anthropic. で始まる（例: anthropic.claude-opus-5-5）',
-          '従来の Bedrock の入口（InvokeModel・Converse。Opus 4.6 以前）: AnthropicBedrock クライアント、ID は推論プロファイル（global. や us. で始まる）',
+          '新しい入口「Claude in Amazon Bedrock」（bedrock-mantle）: AnthropicBedrockMantle クライアント、ID は anthropic. で始まる（例: anthropic.claude-opus-5-5）。新しいコードはこちらが推奨',
+          '従来の入口（bedrock-runtime の InvokeModel・Converse）: AnthropicBedrock クライアント、ID は推論プロファイル（global. や us. で始まる）',
           '従来の入口でプロファイルの付かない ID を指定すると、「オンデマンドのスループットに対応していない」という 400 エラーになる',
-          '新しい入口では、構造化出力・Batch・サーバー側のツールなど、使えない機能がある',
+          '新しい入口では、画像や文書の URL 指定・Files API・Message Batches・サーバーツール（web_search など）が使えない（構造化出力は使える）',
         ],
         explanation: [
           'Bedrock で Claude を使うときは、Anthropic の API と同じ ID をそのまま書いても動きません。どの入口を使うかで、クライアントの種類とモデル ID の形を合わせます。',

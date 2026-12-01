@@ -5,6 +5,7 @@ import { getBasicsTopic } from '@/content/basics';
 import { getCertification } from '@/content/certifications';
 import { EXAM_POINT_SETS, examPointsFor } from '@/content/exam-points';
 import { SITE_NAME } from '@/content/site';
+import { getReader } from '@/lib/readers';
 import { Breadcrumb, ResourceList, SubTitle } from '@/components/quiz/ui';
 
 export function generateStaticParams() {
@@ -33,6 +34,7 @@ export default async function ExamPointsPage({ params }: { params: Promise<{ id:
   const cert = getCertification(id);
   const set = examPointsFor(id);
   if (!cert || !set) notFound();
+  const reader = getReader(cert.id);
   const areas = [...new Set(set.points.map((p) => p.area))];
 
   return (
@@ -54,6 +56,15 @@ export default async function ExamPointsPage({ params }: { params: Promise<{ id:
         <p className="mt-3 text-sm text-muted">
           著者が試験対策の中で学んだ論点を、{set.checkedOn}時点の公式ドキュメントで確かめて書いています。実際の試験問題や、市販の問題集の問題ではありません。
         </p>
+        {reader && (
+          <p className="mt-3 text-sm">
+            章立てで通して読みたいときは、
+            <Link href={`/certifications/${cert.id}/reader`} className="link">
+              {reader.title}
+            </Link>
+            へ。
+          </p>
+        )}
       </header>
 
       <nav aria-labelledby="points-toc" className="box mt-8 p-5 text-sm">
