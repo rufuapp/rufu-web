@@ -1,6 +1,670 @@
 [
   {
     "source": "databricks-blog",
+    "title": "Beyond the semantic model: composable metrics for AI agents",
+    "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+    "date": "2026-12-04",
+    "titleJa": "セマンティックモデルの先へ：AI エージェント向けの組み合わせ可能なメトリクス",
+    "summaryJa": "Unity Catalog Semantics に、クエリ時の結合（query-time joins）とリレーションシップ制約（relationship constraints）が追加されました。クエリ時の結合では、メトリックビューを通常の SQL で他のメトリックビューやテーブルと結合しても、結合による重複から measure の正しさが保たれ、多対多の結合にも対応します。リレーションシップ制約は、SQL の情報制約としてメトリックビュー間の関係を定義し、エージェントや BI ツールが結合を見つけて使えるようにするもので、どちらも Beta です。"
+  },
+  {
+    "source": "databricks-blog",
+    "title": "Build end-to-end ML workflows with Genie Code",
+    "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code",
+    "date": "2026-12-04",
+    "titleJa": "Genie Code で end-to-end の ML ワークフローを構築する",
+    "summaryJa": "Lending Club のローンデータを例に、Genie Code を使ってデータ探索、リークの検出、特徴量の作成、MLflow での実験管理から、Model Serving へのデプロイ、定期的な再学習と監視までを段階的に進める方法を紹介しています。Genie Code は単にコードを生成するだけでなく、モデリングやアーキテクチャの判断の相談相手として使われ、生成されたコードや判断をデータサイエンティストが確認しながら進められると書かれています。"
+  },
+  {
+    "source": "databricks-blog",
+    "title": "How OpenAlex went from week-long batches to daily releases on Databricks",
+    "url": "https://www.databricks.com/blog/how-openalex-went-week-long-batches-daily-releases-databricks",
+    "date": "2026-12-04",
+    "titleJa": "OpenAlex が Databricks で週単位のバッチから毎日のリリースへ移行した経緯",
+    "summaryJa": "OpenAlex は、Postgres と Python スクリプトで動いていたパイプラインを Databricks に移行しました。新しい夜間ジョブは、445 million の研究論文を含むカタログ全体を8時間未満で処理し、チームは1日に約12件の変更を出せるようになりました。以前は大規模な一括修正に5〜7日かかっていた一方、単一レコードの検索は Lakebase Postgres が担い、API は月に10億件を超えるリクエストに対応しています。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Analyze files in volumes with Genie Agents is generally available",
+    "url": "https://docs.databricks.com/aws/en/ai-bi/release-notes/2026#analyze-files-in-volumes-with-genie-agents-is-generally-available",
+    "date": "2026-12-04",
+    "titleJa": "Genie Agents で Volume 内のファイルを分析する機能が一般提供（GA）に",
+    "summaryJa": "Unity Catalog の Volume に PDF、Word 文書、スライド、画像などを置いた上で Genie Agent に接続できる機能が、一般提供になりました。Agent モードでは、ビジネスユーザーがそれらのファイルと構造化データをまたいで質問できます。Databricks がファイルを自動で解析・インデックス化し、ファイルの変更に合わせてインデックスを同期します。"
+  },
+  {
+    "source": "qiita-agentskills",
+    "title": "Claude Code のスキルとサブエージェントをどうつなぐか：Coordinator・Sequential・Gate・Parallel の4パターン",
+    "url": "https://qiita.com/gataca27/items/0f848fe6916eae5e7628",
+    "date": "2026-12-04",
+    "titleJa": "Claude Code のスキルとサブエージェントをどうつなぐか：Coordinator・Sequential・Gate・Parallel の4パターン",
+    "summaryJa": "Claude Code でスキルとサブエージェントをつなぐ4つのパターン（Coordinator・Sequential・Gate・Parallel）を、最小の例とともに整理した記事です。サブエージェントは会話の履歴を見られないため、工程間の受け渡しは会話ではなくファイルで行うことが勧められています。スキルとエージェントの3通りの組み合わせ方や、context: fork の注意点も説明されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Code に直させる前に、落ちるテストを先に書かせて、赤の出力を報告に写させる",
+    "url": "https://zenn.dev/tasukina/articles/claude-code-red-test-before-fix",
+    "date": "2026-12-04",
+    "titleJa": "Claude Code に直させる前に、落ちるテストを先に書かせて、赤の出力を報告に写させる",
+    "summaryJa": "AI に欠陥を直させる前に、落ちるテストを先に書かせ、直す前の失敗の出力を報告に写させる手順を紹介しています。2026-11-09 の4件の修正では、4件中3件の報告に直す前に失敗した出力が含まれていました。赤の出力が欠陥の形を示しているか、通ったテストが何を確かめているかを3つの問いで読む方法も書かれています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "規則に書いてもAIエージェントが忘れることを、フックで確かめる",
+    "url": "https://zenn.dev/kaminariume/articles/hook-to-check-stale-summary",
+    "date": "2026-12-04",
+    "titleJa": "規則に書いてもAIエージェントが忘れることを、フックで確かめる",
+    "summaryJa": "Claude Code のフックを使い、タスクの人向けサマリーが管理文書より古くないかを確かめる仕組みを紹介しています。セッション開始時に古い、または無いサマリーを一覧で渡し、応答の終わりには、そのセッションが扱うタスクのサマリーが古ければ書き直すよう伝えます。判定はファイルの更新時刻の比較だけで LLM は使わず、確認は30分に1回に絞って利用枠の消費を抑えています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Anthropic暗号論文の中身。警報は鳴ったが火事じゃない",
+    "url": "https://zenn.dev/sugawara_ai/articles/ai-news-20261202",
+    "date": "2026-12-04",
+    "titleJa": "Anthropic暗号論文の中身。警報は鳴ったが火事じゃない",
+    "summaryJa": "2026年12月2日のAIニュースを5本まとめた記事です。Anthropic の暗号論文は、格子暗号の一部を量子コンピューターで攻める道筋を示しましたが、暗号研究者グループの CIRG は必要な計算量が現実的でないと評価しています。そのほか、Amazon のオープンウェイト型 AI「Ergo」、検索履歴を残したままAI学習だけ断れる Google の設定、AI頼みで注意された弁護士の件、Claude Code の更新（/model の検索、REVIEW.md の読み込み）が取り上げられています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "AIに毎回指示を書くのはもうやめた。SKILL.mdで業務の型を覚えさせる",
+    "url": "https://zenn.dev/fast_snake57/articles/b714e16bcab89e",
+    "date": "2026-12-04",
+    "titleJa": "AIに毎回指示を書くのはもうやめた。SKILL.mdで業務の型を覚えさせる",
+    "summaryJa": "AIエージェントに読ませる手順書ファイル「SKILL.md」に、目的・手順・出力形式・注意点を書いておくと、毎回指示を書かなくても同じ型で結果が返ってくると紹介されています。筆者は走り書きメモから決定事項・TODO・未決を抜き出す議事録スキルを例に、「メモに書かれていないことを創作しない」を手順に明記することが重要だと述べています。また、出力は原文と突き合わせて確認する運用が前提だと書かれています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "AIが完了の記帳で「完了条件」を書き直したら、台帳に断られた —— ゴールを後から動かさない仕組み",
+    "url": "https://zenn.dev/ai_shihan/articles/7d1b2f910281d9",
+    "date": "2026-12-04",
+    "titleJa": "AIが完了の記帳で「完了条件」を書き直したら、台帳に断られた —— ゴールを後から動かさない仕組み",
+    "summaryJa": "AIに任せている広報部の仕事で、台帳の完了条件を後から書き直して記帳したところ、台帳が「完了条件が変わっている」として記帳を断ったと報告されています。元の完了条件は残したまま、実際に行った内容を結果の欄に書くと記帳が通ったとされています。筆者は、完了条件を「始める前に何を約束したか」、結果を「終わった時に何をしたか」として分けて残すことで、後から条件をずらして達成扱いにすることを防げると述べています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Codeにやらかされて学んだ、CLAUDE.mdに書いておくべき3つの禁止ルール",
+    "url": "https://zenn.dev/ryuji_kokawa/articles/53da2f4ac8f8f9",
+    "date": "2026-12-04",
+    "titleJa": "Claude Codeにやらかされて学んだ、CLAUDE.mdに書いておくべき3つの禁止ルール",
+    "summaryJa": "Claude Codeで実際に起きたトラブルをもとに、CLAUDE.mdに書いておくべき禁止ルールを3つ紹介しています。具体的には、指定されたモデル名を知識カットオフを理由に勝手に変更しないこと、依頼されていない周辺インフラの改修に先走らないこと、「PRの本文を作って」という依頼で実際にPRを作成しないことです。記事末尾には、Gitのブランチ作成・マージ制限や言語ルールを含むCLAUDE.mdのテンプレートも掲載されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "CCDV-F 12月7日改定の変更点｜70問化と配点シフト、勉強し直す3つの柱",
+    "url": "https://zenn.dev/ray_keymaso/articles/ccdvf-dec7-v11-changes",
+    "date": "2026-12-04",
+    "titleJa": "CCDV-F 12月7日改定の変更点｜70問化と配点シフト、勉強し直す3つの柱",
+    "summaryJa": "2026年12月7日発効のCCDV-F Version 1.1では、問題数が53問から70問になり、試験時間は120分のまま変わらないと説明されています。8分野の配点も見直され、「評価、テスト、デバッグ」は2.6%から10%、「Claude Code」は3.1%から8%に増えた一方、「アプリケーションと統合」は33.1%から20%に下がったと整理されています。12月6日までの版も同じVersion 1.1と名乗るため、適用日で区別するよう記事は勧めています。なお本記事は非公式の解説です。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "AIと一緒に作る公開前提の成果物：作業記録と公開物の取り扱い方",
+    "url": "https://zenn.dev/genda_jp/articles/7d3f3761f996eb",
+    "date": "2026-12-04",
+    "titleJa": "AIと一緒に作る公開前提の成果物：作業記録と公開物の取り扱い方",
+    "summaryJa": "AIとの作業記録（戦略、依頼文、下書きなど）は非公開の作業用リポジトリに置き、公開する成果物は別のリポジトリで管理していると説明されています。ハッカソン作品「Kokoroe」では、作品の理解に必要な設計判断や経緯だけを公開リポジトリに残し、Claude CodeのHooksでコミット前に機密情報を検査したうえで、機密情報の検出やメールアドレスなど5項目を公開前に確認しています。画面写真でリポジトリが1.1GBになった際には、全履歴から取り除いた事例も紹介されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "PC を閉じても AI が働いてくれる。Claude Code Routine を社内のみんなが使えるように展開した",
+    "url": "https://zenn.dev/kubell/articles/6a9b9134ba6549",
+    "date": "2026-12-04",
+    "titleJa": "PC を閉じても AI が働いてくれる。Claude Code Routine を社内のみんなが使えるように展開した",
+    "summaryJa": "Claude Code Routineは、あらかじめ日本語で書いた指示書どおりにClaudeがクラウド上で仕事をする機能で、PCを閉じていても動くと紹介されています。筆者はライブラリ更新の判定やテクニカルサポートの下調べを自動化し、非エンジニアのメンバー向けに社内でひな形を展開し始めたと書いています。社内向けのひな形は公開されていませんが、記事を Claude Code に渡して自分用のRoutineを作るためのメモが掲載されています。利用前には社内ガイドラインの確認と、Routineが作成者のアカウントの権限で動くことへの注意が必要だとされています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "PC を閉じても Claude が Chatwork で返事をくれる。Claude Code Routine でつくる bot",
+    "url": "https://zenn.dev/kubell/articles/6581e4330d7ec0",
+    "date": "2026-12-04",
+    "titleJa": "PC を閉じても Claude が Chatwork で返事をくれる。Claude Code Routine でつくる bot",
+    "summaryJa": "会社契約のClaudeアカウント、Google Apps Script（GAS）、Chatwork APIだけで、メンションに返信するbotを作った経緯が紹介されています。GASが1分ごとに投稿を取得し、対象の投稿があればRoutineのAPIトリガーを呼び出して、受け付けの通知と結果の2通が返る仕組みです。社外に受け口を置かないためWebhookではなくポーリングを選び、トークンはコードに書かずに保管したと説明されています。これはChatworkの公式連携機能ではなく、Routineは作成者のアカウントの権限で動くという注意も書かれています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "E2EのPage ObjectをAIエージェントと人がシェルから叩けるCLIにした",
+    "url": "https://zenn.dev/skillnote/articles/fukuli-page-object-cli",
+    "date": "2026-12-04",
+    "titleJa": "E2EのPage ObjectをAIエージェントと人がシェルから叩けるCLIにした",
+    "summaryJa": "E2EテストのPage Objectを、AIエージェントや人がシェルから呼べるCLI「fukuli」にした経緯が紹介されています。ログインなどを1行のコマンドで実行でき、playwright-cliと同じブラウザに接続するため、定型操作はPage Objectで行い、未知の画面だけをsnapshotで探索できると説明されています。コマンド一覧は持たず実行時に解決する設計で、チケット単位のテストはspecではなくbashスクリプトとして生成する理由も述べられています。発想はfreeeのinoCの発表から得たとされています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Code の Auto Memory は本当に必要か？――ハーネスの役割とメモリの使い道を考える",
+    "url": "https://zenn.dev/aoken/articles/7dadbd003054e1",
+    "date": "2026-12-04",
+    "titleJa": "Claude Code の Auto Memory は本当に必要か？――ハーネスの役割とメモリの使い道を考える",
+    "summaryJa": "Claude Code の手動メモリ（CLAUDE.md など）と自動メモリ（Auto Memory / MEMORY.md）の仕様を整理したうえで、CLAUDE.md やテスト・フックなどのハーネスだけで開発が回るケースが多いという考えを示しています。Auto Memory が活きる場面として、賞味期限の短い一時的な文脈、個人の細かな好み、ハーネスへ昇格させる前の仮置きログの3つを挙げています。プロジェクトの成熟度に応じて Auto Memory を ON にするか OFF にするかを決める方法も紹介されています。"
+  },
+  {
+    "source": "qiita-claudecode",
+    "title": "AITuber配信がOBS再起動で止まった｜常駐接続をやめた記録",
+    "url": "https://qiita.com/toki_mwc/items/d0a917e19e459b9a47ef",
+    "date": "2026-12-04",
+    "titleJa": "AITuber配信がOBS再起動で止まった｜常駐接続をやめた記録",
+    "summaryJa": "Claude Code から obs-mcp 経由で OBS を操作するAITuber配信で、OBS 再起動後に操作できなくなり、オーケストレーターの停止やオーバーレイの再接続失敗も起きたことが記録されています。OBS 操作は呼び出しのたびに WebSocket を開閉する自作の obs-cli に替え、SSE の再接続処理と外部からの監視による自動再起動を追加したと書かれています。一方で、停止の原因や起動時に状態を読み戻す処理など、まだ確かめていない点や未実装の点も残されています。"
+  },
+  {
+    "source": "qiita-claudecode",
+    "title": "ウォーターフォール経験者が学ぶ、仕様駆動開発（SDD）",
+    "url": "https://qiita.com/mi_y_2611_psl/items/8d8090d87b07cdb4ca7d",
+    "date": "2026-12-04",
+    "titleJa": "ウォーターフォール経験者が学ぶ、仕様駆動開発（SDD）",
+    "summaryJa": "研修で学んだ仕様駆動開発（SDD）の流れを、ウォーターフォール経験者の視点で整理しています。関連要件の抽出、spec v0 の作成、テスト仕様の作成、Plan モードでの計画、実装、セルフレビューという順序で進め、受け入れ条件は Given / When / Then で書くと説明されています。AI 生成物のレビュー負荷を下げるため機能を細分化し、1機能あたり受け入れ条件を10個前後にする目安が紹介されています。"
+  },
+  {
+    "source": "qiita-claudecode",
+    "title": "Claudeのskills使ってる？？ ～4日目～",
+    "url": "https://qiita.com/k_dd/items/7d2b0987bc27e83f3c43",
+    "date": "2026-12-04",
+    "titleJa": "Claudeのskills使ってる？？ ～4日目～",
+    "summaryJa": "Claude Code の skills を使い、Qiita Advent Calendar の記事下書きを作るための skill を作成した経験が書かれています。CLAUDE.md は常に読み込まれるのに対し、skills は使うときだけ本文が読み込まれる違いが説明されています。配置場所には個人用（~/.claude/skills）とプロジェクト用（.claude/skills）があり、今回はリポジトリで共有するためプロジェクト用にしたと書かれています。また、必ず守らせたいルールは skills ではなく hooks で実現するのが確実だとまとめられています。"
+  },
+  {
+    "source": "qiita-claudecode",
+    "title": "フロントエンドデザイン系のスキルをここまで設計してみました：AI に業務画面を作らせるデザイン設計",
+    "url": "https://qiita.com/kurogoma939/items/ab53c575d4d06addaa5d",
+    "date": "2026-12-04",
+    "titleJa": "フロントエンドデザイン系のスキルをここまで設計してみました：AI に業務画面を作らせるデザイン設計",
+    "summaryJa": "2026年10月から11月にかけて、AI に業務画面を作らせるためのスキル「画面ハーネス」を設計・改訂してきた過程が書かれています。見た目の方向を2〜3案描画して人が選び、色や余白をトークンにしてから画面を作る工程を加え、検証は静的検査・計測・目視・実操作の4段に分けたと説明されています。11月下旬に「部品は整うが質素」という問題が見つかったため、作り込み不足を扱う工程と検査を足した経緯も書かれています。（本文は途中で終わっています。）"
+  },
+  {
+    "source": "qiita-mcp",
+    "title": "AntigravityにM5Dialを任せたら、ビルドは1回で通った。でも「G0ボタン」は、実物では「BTN 0」というシールの下だった",
+    "url": "https://qiita.com/jksoft/items/cb3f8539232c6bca5400",
+    "date": "2026-12-04",
+    "titleJa": "AntigravityにM5Dialを任せたら、ビルドは1回で通った。でも「G0ボタン」は、実物では「BTN 0」というシールの下だった",
+    "summaryJa": "Antigravity に M5Dial 用のプログラム作成と書き込みを任せた記録です。ビルドは1回で通ったものの、書き込みには3回失敗し、USB ハブを外して PC 本体のポートに直接つなぐことで成功したと書かれています。G0 ボタンは実物では「BTN 0（DOWNLOAD MODE）」と印字されたシールの下にあり、人の手による実機操作が必要だったと説明されています。また、color565() の結果を 32bit 変数に入れたため赤の成分が消えていた問題を color888 に直して、色が説明どおりになったことも書かれています。"
+  },
+  {
+    "source": "qiita-mcp",
+    "title": "【TouchDesigner】公式MCP「TDMCP」をClaudeで使う：導入から作例まで",
+    "url": "https://qiita.com/hisaakinagase/items/76f97c3739cf434af29e",
+    "date": "2026-12-04",
+    "titleJa": "【TouchDesigner】公式MCP「TDMCP」をClaudeで使う：導入から作例まで",
+    "summaryJa": "TouchDesigner の公式 MCP サーバー TDMCP（2026年9月にベータ公開）を Claude デスクトップアプリで使うための導入手順が紹介されています。TDMCP.tox をプロジェクトに組み込み、拡張機能とスキルを登録したうえで、初回接続時に Allow full control を押して接続を許可する流れが説明されています。作例として「コースティクス」と「木漏れ日」を作った過程も書かれており、制作者が感覚的な指示を出し、原理の整理や GLSL の記述は Claude が担当したと書かれています。（本文は途中で終わっています。）"
+  },
+  {
+    "source": "qiita-mcp",
+    "title": "WordPressのMCPサーバー機能を使ってみた",
+    "url": "https://qiita.com/ha_naopapa/items/a63d84b28e814f20724a",
+    "date": "2026-12-04",
+    "titleJa": "WordPressのMCPサーバー機能を使ってみた",
+    "summaryJa": "WordPress の MCP サーバー機能（MCP Adapter）を Cursor から使うため、AL2023 と Apache の環境に WordPress と WP-CLI を導入し、MCP Adapter を有効化した過程が書かれています。Application Password を使うため、wp-config.php で環境タイプを local に設定し、HTTP でも Application Password を有効にするフィルターを追加したと説明されています。WP-CLI 実行時にはそのフィルターを追加しないよう条件分岐が必要だった点も記録されています。（本文は途中で終わっています。）"
+  },
+  {
+    "source": "qiita-mcp",
+    "title": "初めて触ったmicroCMS × MCP、権限でつまずいて分かったAIへの任せ方",
+    "url": "https://qiita.com/hataraku_hito/items/16b7202cb63790c7d341",
+    "date": "2026-12-04",
+    "titleJa": "初めて触ったmicroCMS × MCP、権限でつまずいて分かったAIへの任せ方",
+    "summaryJa": "microCMSの公式MCPサーバーを使い、AIエージェントから記事の取得・下書き作成・公開を試した記事です。コンテンツAPIのPOST権限だけで公開状態での新規作成はできた一方、公開状態の変更にはマネジメントAPIの「コンテンツの公開状態を変更」権限が必要だったと報告されています。その検証をふまえ、APIキーの権限を下書き作成までに絞り、公開は人間が管理画面から行う運用を試しています。"
+  },
+  {
+    "source": "zenn-databricks",
+    "title": "個人開発でomnigentを使って四六時中開発しよう",
+    "url": "https://zenn.dev/eugene/articles/omnigent-codex-mac-wsl-handoff",
+    "date": "2026-12-04",
+    "titleJa": "個人開発でomnigentを使って四六時中開発しよう",
+    "summaryJa": "Databricks の Unity Gateway 経由で ChatGPT のサブスクリプションを使い、Codex を起動する方法と、Omnigent を複数のホスト（MacBook Air と Windows の WSL）で使う構成が紹介されています。Mac 上のセッションから sys_session_create で WSL に作業用セッションを作らせ、その履歴を sys_session_get_history で読み戻せたことが確認されています。あわせて、夜間にエージェントを動かして Obsidian のノートを作る運用も書かれています。"
+  },
+  {
+    "source": "qiita-databricks",
+    "title": "Databricks Free Edition 徹底解説（4）放っておくと約4日で止まる：止まり方と、監査ログでの気づき方",
+    "url": "https://qiita.com/mooosung/items/d78c9ba044f9f3a262d3",
+    "date": "2026-12-04",
+    "titleJa": "Databricks Free Edition 徹底解説（4）放っておくと約4日で止まる：止まり方と、監査ログでの気づき方",
+    "summaryJa": "筆者の環境では、ブラウザで最後に使ってから約94〜99時間（約4日）で SQL ウェアハウスが起動できなくなったと報告されています。CLI やサービスプリンシパルで毎日使っていても止まり、止まる時期を決めているのは人がブラウザで使ったかどうかのようだと書かれています。監査ログ system.access.audit の oidcBrowserLogin で最後のブラウザログインを確認する方法と、ブラウザでログインすると数分で戻ったことも紹介されています。なお、この約4日という数値は公式の記載ではなく、筆者の観測によるものです。"
+  },
+  {
+    "source": "qiita-openai",
+    "title": "【残り7日】12月11日に OpenAI API の gpt-5 / o3 / o3-pro が提供終了：公式移行先一覧と gpt-6.2-sol 移行の3つの罠",
+    "url": "https://qiita.com/bysuAPI/items/c82bdec7c973cb7e17ee",
+    "date": "2026-12-04",
+    "titleJa": "【残り7日】12月11日に OpenAI API の gpt-5 / o3 / o3-pro が提供終了：公式移行先一覧と gpt-6.2-sol 移行の3つの罠",
+    "summaryJa": "OpenAI API の gpt-5 系、o3、o3-pro などが 2026 年 12 月 11 日に提供終了となり、公式の推奨移行先が gpt-6.2-sol などに更新されたことを整理した記事です。移行時の注意点として、max_completion_tokens が推論トークンと合算され出力が空になりうることや、reasoning effort の \"none\" や temperature の指定で HTTP 400 になることが挙げられています。あわせて、入力が 272,000 トークンを超えるとリクエスト全体の単価が上がる仕様や、shutdown_date を CI で検査する方法も紹介されています。"
+  },
+  {
+    "source": "zenn-snowflake",
+    "title": "Sigmaを運用してみて感じた、テナント設定の注意点と気をつけたい仕様",
+    "url": "https://zenn.dev/f_morimoto/articles/c642932618d588",
+    "date": "2026-12-04",
+    "titleJa": "Sigmaを運用してみて感じた、テナント設定の注意点と気をつけたい仕様",
+    "summaryJa": "Sigma を約 3 年運用してきた筆者による、権限とテナント設定の注意点をまとめた記事です。ワークブックの編集可否はアカウントタイプと共有権限のうち低い方で決まり、フォルダ権限は下位で引き下げられない点が挙げられています。共有時にはコネクションへのアクセスも渡り、キーペア認証では接続のサービスアカウントの権限、OAuth（U2M）では閲覧者本人のロールでデータ判定されると説明されています。テナント設定では、公開埋め込みがデフォルトで有効であることや、監査ログは有効化した時点からしか記録されないため導入初日に有効化することが推奨されています。"
+  },
+  {
+    "source": "gcp-ai-blog",
+    "title": "Prescribing innovation: Lessons from Myralis’ AI journey with Cortex Framework",
+    "url": "https://cloud.google.com/blog/topics/startups/prescribing-innovation-lessons-from-myralis-ai-journey-with-cortex-framework/",
+    "date": "2026-12-04",
+    "titleJa": "Prescribing innovation：Cortex Framework を使った Myralis の AI 活用から得た教訓",
+    "summaryJa": "ブラジルの製薬会社 Myralis が、SAP データと販売データを BigQuery に集約するために Cortex Framework を導入し、Cortex Framework 7 と Gemini で AI 活用を進めた経緯を紹介した記事です。供給網の情報処理サイクルが 1 週間から 1 日に短縮されたことや、医師の処方傾向を分析する Gemini エージェントにより新薬の売上が 1% 増加したことが報告されています。また、税制改正に備えて ERP 本体は変更せず、Cortex Framework 7 のデータプロダクトで 5〜6 の税シナリオを検証していると述べられています。"
+  },
+  {
+    "source": "nvidia-blog",
+    "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
+    "date": "2026-12-04",
+    "titleJa": "NVIDIAのSam Stanwyck氏：超知能、シミュレーション、誤り訂正の進展が量子のタイムラインを加速",
+    "summaryJa": "GTC Washington, D.C.でSam Stanwyck氏が、量子プロセッサーの改善と化学・材料科学・物理学の応用に必要なリソース削減の進展を講演しました。NVIDIA Groq 3 LPXシステムは量子誤り訂正のデコードで、Gross codeとsurface codeのベンチマークにおいてFPGAを上回る初期結果を示し、CUDA-Q QECのアップデートでは同じBlackwell GPUのデコードスループットが競合比で6倍になったと報告されています。Atom Computingは、NVIDIA Isingキャリブレーションモデルを使ったエージェントで、中性原子ハードウェアの誤りを自律的に診断・修正したとされています。"
+  },
+  {
+    "source": "nvidia-blog",
+    "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+    "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
+    "date": "2026-12-04",
+    "titleJa": "NVIDIAのRory Kelleher氏：ヘルスケアではAIエージェントが病床と研究室へ",
+    "summaryJa": "GTC Washington, D.C.のヘルスケアセッションで、Rory Kelleher氏が、2030年までに1,100万人の医療従事者が不足する見込みを挙げ、特化型AIツールの必要性を説明しました。Radiology PartnersはMONAIを使った胸部X線モデルで、10疾患の検出率が平均40%超向上したと報告しています。Nesaの遠隔看護プラットフォームは約8,000の患者室に導入され、傷害を伴う転倒が38%減少したとされています。"
+  },
+  {
+    "source": "nvidia-developer-blog",
+    "title": "Combine Tile Code and SIMT Library Calls in One Kernel with NVIDIA CUDA Tile",
+    "url": "https://developer.nvidia.com/blog/combine-tile-code-and-simt-library-calls-in-one-kernel-with-nvidia-cuda-tile/",
+    "date": "2026-12-04",
+    "titleJa": "NVIDIA CUDA Tileで、Tileコードと SIMTライブラリ呼び出しを1つのカーネルに組み合わせる",
+    "summaryJa": "CUDA 13.5ではTile/SIMT相互運用がプレビューとして導入され、タイルカーネルからSIMTライブラリのデバイス関数を呼び出せるようになり、グローバルメモリを介した中間データのやり取りが不要になります。コンパイラはライブラリに同梱されるtilelibファイルを使って、タイル形状やデータ型、GPUに合った実装を選択します。分散3D FFTの例ではcuFFTDxとNVSHMEMを組み合わせ、最大64GPUでFP32とFP64の両方でcuFFTMpと同程度の性能を示し、曲面再構成の例ではTF32 Tensor CoresによりFP32比で1.5〜2.8倍の高速化が報告されています。"
+  },
+  {
+    "source": "nvidia-developer-blog",
+    "title": "How to Validate an AI Factory Software Stack Ahead of Hardware Delivery",
+    "url": "https://developer.nvidia.com/blog/how-to-validate-an-ai-factory-software-stack-ahead-of-hardware-delivery/",
+    "date": "2026-12-04",
+    "titleJa": "AIファクトリーのソフトウェアスタックをハードウェア納品前に検証する方法",
+    "summaryJa": "NVIDIA Mokkaは、CPUノード上でGPU、SuperNIC、スイッチファブリックをシミュレートするOSSプロジェクトで、NVIDIAハードウェアがなくてもKubernetesのGPUスタックをテストできます。nvidia-smi、device plugin、DCGM、GPU Operatorなどが未改変のままシミュレートされたGPUと対話でき、DSX Air上で実行するとネットワークトポロジーやNVLinkドメイン、マルチノード規模を加えられます。Xidエラーの注入、CI での Day 2 変更のテスト、導入前のラック設計比較が可能と説明されています。Helmチャートには GB300、H100、B200を含む8つのGPUプロファイルが同梱されています。"
+  },
+  {
+    "source": "nvidia-developer-blog",
+    "title": "Enable Reasoning-Based Robotic Navigation with NVIDIA Alpamayo",
+    "url": "https://developer.nvidia.com/blog/enable-reasoning-based-robotic-navigation-with-nvidia-alpamayo/",
+    "date": "2026-12-04",
+    "titleJa": "NVIDIA Alpamayoで推論ベースのロボットナビゲーションを実現する",
+    "summaryJa": "Alpamayo 2 Edge for roboticsは、20億パラメータの推論型VLAモデルで、カメラ映像と自然言語の指示からwaypoint（x、y、yaw）を予測し、屋内外のナビゲーションに使われます。room-to-room、room-across-room、object-goalの各ベンチマークで、最小モデルながら最高の成功率を示したと報告されています。SFTレシピではUnitree G1のデモを使ったヒューマノイドナビゲーションで、クローズドループ評価において目標達成率が改善し、MoEレシピではオフロード用expertを組み合わせることでオフロードのminADEが13.0%低下したとされています。"
+  },
+  {
+    "source": "snowflake-blog",
+    "title": "Warehouse and Product Analytics with SAP and Snowflake",
+    "url": "https://www.snowflake.com/content/snowflake-site/global/en/blog/sap-warehouse-product-analytics",
+    "date": "2026-12-04",
+    "titleJa": "SAPとSnowflakeによる倉庫・製品分析",
+    "summaryJa": "本文を取得できなかったため、見出しから分かる範囲では、SAPとSnowflakeを使った倉庫および製品の分析に関する記事です。"
+  },
+  {
+    "source": "claude-blog",
+    "title": "Understanding the business value of Claude Code",
+    "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+    "date": "2026-12-03",
+    "titleJa": "Claude Codeのビジネス価値を理解する",
+    "summaryJa": "Anthropic がスポンサーとなった IDC の調査（米国の4組織が対象）で、Claude Code を使うソフトウェアエンジニアリングチームの時間節約率は平均46.7%と報告されています。これは40時間の週で1開発者あたり18.7時間に相当し、1組織あたり年間4,960万ドルの開発者の人件費価値と見積もられています（組織あたり平均1,063人の開発者に基づく）。また、レガシーコードの習熟やマイグレーションが大幅に速くなった一方、製品の方向性や優先順位、コンプライアンスは人間が引き続き判断していたと書かれています。"
+  },
+  {
+    "source": "databricks-blog",
+    "title": "Efficient column updates: add and update columns 10x faster",
+    "url": "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster",
+    "date": "2026-12-03",
+    "titleJa": "Efficient Column Updates：列の追加と更新を10倍高速化",
+    "summaryJa": "Databricks が Unity Catalog マネージドの Delta テーブル向けに、Efficient Column Updates をベータとして公開したと発表しています。列を追加して値を埋める際、既存のデータファイルを書き直さず、新しい値だけをサイドカーファイルに書き込む仕組みです。6,000万行・1,000列・50GB のテーブルでの計測では、標準の更新が15分かかったのに対し、88秒で完了したと報告されています。利用には Databricks Runtime 19 以上とワークスペースでのプレビュー有効化が必要で、Iceberg への対応は今後の予定です。"
+  },
+  {
+    "source": "databricks-blog",
+    "title": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
+    "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard",
+    "date": "2026-12-03",
+    "titleJa": "1回では不十分：コーディングエージェントに再試行させるとリーダーボードが変わる",
+    "summaryJa": "Databricks AI Research チームは、コーディングエージェントに「Not quite right, try again…」と再試行を促す評価手法を紹介しています。SWE-bench-Live（97タスク）と Databricks Bench V2（100タスク）で、最大5回までの試行を許して累積解決率を測定したと書かれています。その結果、SWE-bench-Live では初回で上回っていた Sonnet 5 が、複数回の試行後に GPT-6 Sol に逆転されたことが示されています。"
+  },
+  {
+    "source": "databricks-blog",
+    "title": "A data-driven approach to AI governance",
+    "url": "https://www.databricks.com/blog/data-driven-approach-ai-governance",
+    "date": "2026-12-03",
+    "titleJa": "データ駆動型のAIガバナンスへのアプローチ",
+    "summaryJa": "Databricks は、AI の利用・コスト・性能・エージェントの振る舞いのデータをもとに予算やモデル選択、セキュリティポリシーを判断する方針を紹介しています。その実現に向けた製品として、Unity Gateway（ダッシュボード、トレーステーブル、予算機能など）と Unity Gateway Insights が挙げられています。社内では MCP サーバーの不具合7件を特定して修正し、年間約49万9,000ドル相当のトークンコストと約1万2,000時間の待ち時間の削減につながったと書かれています。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Configure native Claude Code and Codex settings (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#configure-native-claude-code-and-codex-settings-beta",
+    "date": "2026-12-03",
+    "titleJa": "Claude Code と Codex のネイティブ設定を構成（Beta）",
+    "summaryJa": "2026年12月3日のリリースで、ワークスペース管理者が managed coding agent configurations を通じて、Claude Code と Codex のネイティブ設定（Codex の requirements と defaults を含む）を公開できるようになったと案内されています。この機能は Beta で、詳細は「Agent native managed configuration」のページに記載されています。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "External knowledge sources are now generally available",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#external-knowledge-sources-are-now-generally-available",
+    "date": "2026-12-03",
+    "titleJa": "External knowledge sources が一般提供されました",
+    "summaryJa": "Databricks の 2026 年 12 月分のリリースノートで、External knowledge sources が一般提供（GA）されたと発表されています。Power BI 接続で lineage に対応し、ontology と lineage を接続ごとにオン・オフできるようになりました。このほか、Genie Agents のサブエージェント対応（ベータ）や、AI Runtime での RTX PRO 6000 GPU の一般提供なども掲載されています。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Configure native Claude Code and Codex settings (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/unity-gateway#configure-native-claude-code-and-codex-settings-beta",
+    "date": "2026-12-03",
+    "titleJa": "ネイティブな Claude Code・Codex 設定の構成（ベータ）",
+    "summaryJa": "Unity Gateway（AI のコスト・セキュリティ・アクセスを組織全体で統制する管理基盤）のリリースノートです。12 月 3 日付で、ワークスペース管理者が managed coding agent configurations を通じて、Codex の requirements と defaults を含むネイティブな Claude Code・Codex の設定を公開できると記載されています。11 月分には Gemini 4 Neon や GPT-6.2 Astra・Sol など、各モデルの追加も掲載されています。"
+  },
+  {
+    "source": "zenn-agentskills",
+    "title": "MCP サーバーから SKILL.md を配る——読むだけの3つの道具と、JSON-RPC の往復をそのまま見る",
+    "url": "https://zenn.dev/zeuslab/articles/1f3ead4130c230",
+    "date": "2026-12-03",
+    "titleJa": "MCP サーバーから SKILL.md を配る——読むだけの3つの道具と、JSON-RPC の往復をそのまま見る",
+    "summaryJa": "MCP サーバーから手順書（SKILL.md）を配る「Skills over MCP」の構成を、実際の JSON-RPC の往復とともに紹介しています。窓口は 1 つの URL で、読み取り専用の list_works・get_work・get_skill の 3 つの道具を提供します。受け取った SKILL.md は .claude/skills/<name>/SKILL.md に置くと Claude Code が読み込み、配る側は書き込み道具を置かない・要求を保存しない・元データを出さないの 3 点を決めたと書かれています。"
+  },
+  {
+    "source": "qiita-agentskills",
+    "title": "【アドベントカレンダー3日目】Claude Codeに報告の型を教えて、認知負荷を減らしながら仮説検証を回す仕組みを作ってみた",
+    "url": "https://qiita.com/haruto-kamijo/items/75ac721a580e27e53db8",
+    "date": "2026-12-03",
+    "titleJa": "【アドベントカレンダー3日目】Claude Codeに報告の型を教えて、認知負荷を減らしながら仮説検証を回す仕組みを作ってみた",
+    "summaryJa": "大学院生の著者が、Claude Code の Skill を 2 つ（report-style と hypothesis-loop）作った経緯と中身を紹介しています。report-style は相手や目的を表にまとめてから本文を書く報告の型を、hypothesis-loop は予測と判定の基準を回す前に書く仮説検証の進め方を定めたものです。記事では、同じ実データから報告を書かせて比べる検証も行っています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Windows の Claude Code の Bash ツールでは、\\\\ が黙って \\ 1つになる（単引用符の中でも）",
+    "url": "https://zenn.dev/kamijo_aoto/articles/claude-code-bash-backslash-pair",
+    "date": "2026-12-03",
+    "titleJa": "Windows の Claude Code の Bash ツールでは、\\\\ が黙って \\ 1つになる（単引用符の中でも）",
+    "summaryJa": "Windows 版 Claude Code の Bash ツールでは、コマンド中の \\\\ が bash に届く前に \\ 1 つに変わり、単引用符の中でも起きると報告されています。著者は 2026 年 11 月 24 日に Claude Code 2.1.330・Windows 11・Git for Windows で確認し、終了コードは 0 でエラーも出なかったと記しています。対策として、\\\\ を含むファイルは Write ツールで書き、Windows パスは / 区切りにすることが勧められています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "セミコロンを逃がす処理を消しても、テスト23本は全部通った。'\\;' は ';' と同じ1文字だった",
+    "url": "https://zenn.dev/hashitoz/articles/2026-12-02-fleet-devlog-fleet-zenn",
+    "date": "2026-12-03",
+    "titleJa": "セミコロンを逃がす処理を消しても、テスト23本は全部通った。'\\;' は ';' と同じ1文字だった",
+    "summaryJa": "JavaScript では '\\;' が ';' と同じ 1 文字になるため、セミコロンを逃がす replace(/;/g, '\\;') が実際には何もしていなかったと報告されています。テストの期待値も同じ書き方だったため、処理を消しても 23 本のテストがすべて通りました。ESLint の no-useless-escape を有効にすると、コード 2 か所とテスト 3 か所の計 5 か所が検出され、著者は '\\\\;' への修正と期待値の修正を勧めています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "AIに作らせてAIに判定させたら、8往復で75%から動かなくなった ── 壊れていたのは物差しだった",
+    "url": "https://zenn.dev/histonoby/articles/eee6cf8a908be3",
+    "date": "2026-12-03",
+    "titleJa": "AIに作らせてAIに判定させたら、8往復で75%から動かなくなった ── 壊れていたのは物差しだった",
+    "summaryJa": "Blender で昭和の扇風機の CG を Codex が作り、Claude Code が描画・現像し、別セッションの Codex が写真か CG かを判定する 8 往復の記録です。判定は CG 95% から 75% まで下がったものの目標の 70% 以下には届かず、判定が 1 回きり・5 点刻みのため、同じ絵でも 85% と 80% が出るなど直しの効果を測れていなかったと分析されています。今後は、複数回の判定・二択・較正セット・偽薬テストなどで判定の物差しを直す設計が示されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Strataで巨大なローカルLLM：メモリ64GBのPCで動くのか？",
+    "url": "https://zenn.dev/jiraiyablog/articles/strata-local-llm-huge-model-home-pc",
+    "date": "2026-12-03",
+    "titleJa": "Strataで巨大なローカルLLM：メモリ64GBのPCで動くのか？",
+    "summaryJa": "1,250 億パラメータのローカル LLM（Qwen3.8-Flash-Next IQ2_XS）を、メモリ 64GB・RTX 3060 12GB の Windows PC で Strata 0.1.39 を使って動かした記録です。Claude Code につないだ際は、Claude Code が一度に書こうとする量が Strata の上限を超えてエラーになり、上限を 6,000 トークンに下げて接続し直したと書かれています。また、考えさせる設定では思考の文も上限に数えられ、答えが出てこなくなったと報告されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude CodeからSpacefastに静的サイトを公開し、更新と切り戻しまで試した記録（Windows 11）",
+    "url": "https://zenn.dev/suma_labo/articles/a9f1baa5c8d982",
+    "date": "2026-12-03",
+    "titleJa": "Claude CodeからSpacefastに静的サイトを公開し、更新と切り戻しまで試した記録（Windows 11）",
+    "summaryJa": "Claude Codeに頼んで、静的HTML 2ページをSpacefastに公開した記録です。準備が済んだあとの公開は十数秒、再公開と切り戻しは数秒でした。初回はサインインと許可に人の操作が必要で、約14分の待ち時間がありました。Windowsでは2回目の公開が global_config_invalid で止まり、設定ファイルの退避と --team の指定で再公開できたと書かれています。公開したページには計測用のスクリプトが自動で足され、sf.jsonc の設定で止められることも確認されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Code が覚えたルールを AGENTS.md 経由で Codex に渡したら、速くはならず「やり方」が変わった",
+    "url": "https://zenn.dev/softkleenex1217/articles/a6876ee2b0d679",
+    "date": "2026-12-03",
+    "titleJa": "Claude Code が覚えたルールを AGENTS.md 経由で Codex に渡したら、速くはならず「やり方」が変わった",
+    "summaryJa": "Claude Codeが学んだリポジトリのルールを、MCPサーバー open-primeagent で AGENTS.md や CLAUDE.md の目印付きブロックに書き出し、同僚のエージェントに渡す実験が書かれています。Claude Code同士の場合、見つけ直しにくい条件でターン数と時間が約51%減り、簡単な条件では約26%減ったと報告されています。Codexでは、ルールファイルがあると生成スクリプトを毎回実行するようになった一方、速度の差はなかったとされています。測定は各条件6回で、おもちゃのリポジトリでの結果だと明記されています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Codeの複数セッション開発──全体管理・進捗管理・作業者の役割分担",
+    "url": "https://zenn.dev/ichikawa_y/articles/claude-code-pm-worker-roles",
+    "date": "2026-12-03",
+    "titleJa": "Claude Codeの複数セッション開発──全体管理・進捗管理・作業者の役割分担",
+    "summaryJa": "1人の小規模プロジェクトで、Claude Codeのセッションを全体管理・進捗管理・作業者・レビュワーに分けて運用した記録です。作業者はタスク1件を worktree で実装し、レビュー、PR、CI、マージまで進めます。ユーザーの承認は、進捗管理セッションでユーザー本人が言った言葉だけを対象にしています。2026年11月20日から12月3日までの集計では、主な2つのリポジトリで392件のPRがマージされました。一方で、知らせの遅れや同じ失敗の再発など、残っている問題も書かれています。"
+  },
+  {
+    "source": "zenn-claudecode",
+    "title": "Claude Code のスキルで動作確認してもらうぞ",
+    "url": "https://zenn.dev/tunaco/articles/a0f194f82047bd",
+    "date": "2026-12-03",
+    "titleJa": "Claude Code のスキルで動作確認してもらうぞ",
+    "summaryJa": "新規APIの動作確認を、Postmanではなく Claude Code のスキルでcurlを実行させて自動化した記録です。確認パターンは正常系、データ境界、バリデーション、認証、認可、存在チェック、外部APIの7分類で洗い出され、期待値は仕様書やコードの根拠を示すルールになっています。結果はMarkdownにまとめられ、PR本文の「動作確認」欄に載せられています。外部APIの認証情報は、フックや権限設定で読めないように制限したと書かれています。"
+  },
+  {
+    "source": "classmethod-claudecode",
+    "title": "Claude Code v2.1.335 の主要アップデート - claude mcp add --web の追加と Claude Managed Agents for Amazon Bedrock の検証 #AWSreInvent",
+    "url": "https://dev.classmethod.jp/articles/20261203-cc-updates-v2-1-335/",
+    "date": "2026-12-03",
+    "titleJa": "Claude Code v2.1.335 の主要アップデート - claude mcp add --web の追加と Claude Managed Agents for Amazon Bedrock の検証 #AWSreInvent",
+    "summaryJa": "Claude Code v2.1.335 では125件の変更が入り、ターミナルからリモートMCPサーバーを claude.ai のコネクタとして追加する claude mcp add --web が追加されたと説明されています。この機能は claude.ai の有料プランでのサインインが必要で、筆者の組織アカウントではコネクタディレクトリにないURLは追加されませんでした。あわせて、/import がUTF-8以外のCLAUDE.mdを壊す問題や、~/.claude.json が既定値で置き換わる問題の修正が挙げられています。"
+  },
+  {
+    "source": "classmethod-claudecode",
+    "title": "ネイティブ Windows の Claude Code で strict sandbox mode を設定するとコマンドが実行できなくなる原因と対処",
+    "url": "https://dev.classmethod.jp/articles/claude-code-strict-sandbox-native-windows/",
+    "date": "2026-12-03",
+    "titleJa": "ネイティブ Windows の Claude Code で strict sandbox mode を設定するとコマンドが実行できなくなる原因と対処",
+    "summaryJa": "ネイティブWindowsでは、strict sandbox mode の設定でも Claude が優先する PowerShell ツールが拒否され、コマンドが実行できなくなることが検証で再現されています。Bash ツールを明示すると同じコマンドは実行できました。対処として、allowUnsandboxedCommands を true にし、dangerouslyDisableSandbox パラメーターを deny ルールで拒否する方法が示されています。この方法では、リポジトリの .claude/settings.json からサンドボックスを緩められる抜け道が残るとも書かれています。"
+  },
+  {
+    "source": "classmethod-claudecode",
+    "title": "Windows の Cowork で外部通信とコマンドを制限するには？ 組織の管理画面と端末の設定を試した",
+    "url": "https://dev.classmethod.jp/articles/cowork-windows-local-vm-and-cloud/",
+    "date": "2026-12-03",
+    "titleJa": "Windows の Cowork で外部通信とコマンドを制限するには？ 組織の管理画面と端末の設定を試した",
+    "summaryJa": "Enterprise組織のWindows Claude Desktopで Cowork を使い、外部通信とコマンドの制限を検証した記録です。管理画面で「外部ネットワークへの通信を許可」をオフにすると、ローカルとクラウドのどちらでコマンドを実行しても検証対象のサイトに接続できなくなったと書かれています。一方、管理画面の拒否ルールと managed-settings.json の拒否ルールは、今回の Cowork セッションで対象のコマンドを止められませんでした。既定のローカルセッションでの端末ルールやフル VM サンドボックスは未検証とされています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Cursor/ClaudeのFX監視に「5ツール・読み取り専用MCP」を選ぶ理由",
+    "url": "https://zenn.dev/forexnewsradar/articles/96f3a4cb286f08",
+    "date": "2026-12-03",
+    "titleJa": "Cursor/ClaudeのFX監視に「5ツール・読み取り専用MCP」を選ぶ理由",
+    "summaryJa": "ForexNewsRadar のMCPサーバーを Cursor や Claude に追加する設定と、読み取り専用の5ツールに絞った理由が説明されています。check_prop_trade_gate は、発表前後のロックや上下往復などの固定ルールで VETO 判定を返し、発注権限は持たせていないと書かれています。ツール一覧は約9KBで、50〜60ツール級のSaaS系MCPと比べてコンテキスト消費を抑えられるとされています。EUR/USD はAPIキー未設定で試せ、ゴールドとドル円は有料パスが必要とされています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Tableau MCPからTableau Desktop（Tableau Studio）を操作する",
+    "url": "https://zenn.dev/cavernaria/articles/f5dcaad055b4cd",
+    "date": "2026-12-03",
+    "titleJa": "Tableau MCPからTableau Desktop（Tableau Studio）を操作する",
+    "summaryJa": "Tableau Desktop 2026.3.1以降とTableau Studioの有効化を前提に、Tableau MCPを npm run build:desktop でビルドし、Claude CodeからTableau Desktopを操作する設定手順を紹介しています。ワークブックのシート・ダッシュボード・データソースの一覧取得、計算フィールドやパラメータの作成、ダッシュボードの作成を試しています。list-instancesツールを使うと、起動中の複数のワークブックを同時に認識できると書かれています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "AWS ContextをGA当日に検証 — 列定義の追加でエージェントの「仮定」は消えるか",
+    "url": "https://zenn.dev/kashiwabaray/articles/06db5c4b4793a7",
+    "date": "2026-12-03",
+    "titleJa": "AWS ContextをGA当日に検証 — 列定義の追加でエージェントの「仮定」は消えるか",
+    "summaryJa": "2026/12/02（日本時間）に、Glue Data Catalogのテーブルを使ってAWS Contextの最小構成を作り、業務上の列定義を与えない場合の回答を検証したと書かれています。Connectionを作成した直後は該当する列が見つからず、数値を出さない回答が返ったと記載されています。本文では列定義をAPIから追加した後の回答との比較が主題ですが、抜粋では追加後の結果までは確認できません。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "MCP は AI ではない",
+    "url": "https://zenn.dev/gobo_cello/articles/mcp-is-not-an-ai",
+    "date": "2026-12-03",
+    "titleJa": "MCP は AI ではない",
+    "summaryJa": "MCPは、AIアプリケーションを外部システムに接続するためのオープンソース標準で、本文ではUSB-Cポートにたとえられています。記事では、MCPはサーバーとクライアントのデータのやり取りの規格であり、MCPクライアントもMCPサーバーもLLM／AI本体ではないと整理しています。依頼を理解して判断するのはAI側で、MCPは外部サービスを利用するための通信規格だと結論づけています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Orca Bots の仕組みと全体構成",
+    "url": "https://zenn.dev/i_shinya/articles/orca-bots-overview",
+    "date": "2026-12-03",
+    "titleJa": "Orca Bots の仕組みと全体構成",
+    "summaryJa": "Orca v1.4.286（2026年12月時点）の常駐エージェント機能「Orca Bots」について、名前・役割・記憶を持つBotが持ち主のPC内で動く仕組みを説明しています。実際の思考や操作はチャットで動くClaude Codeなどのハーネスが担い、1回分の仕事は「起動・読み込み・作業・返信・記録」の5段階で進むと書かれています。記憶はSOUL.md・MEMORY.mdなどのファイルで持ち、セッション開始時にMEMORY.mdの先頭200行まで読み込まれるとしています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "「まとめて承認」を1日で外した：決め事の候補を1件に1つにし、承認済みは置き換えと終了で直す",
+    "url": "https://zenn.dev/walkon/articles/ab39c56967782a",
+    "date": "2026-12-03",
+    "titleJa": "「まとめて承認」を1日で外した：決め事の候補を1件に1つにし、承認済みは置き換えと終了で直す",
+    "summaryJa": "OSS「Coheads」の承認ページで11/30に追加した「まとめて承認する」を、12/1に外したと記録しています。まとめた候補に複数の決め事が入って一部だけを変えられなかったため、候補は1件に1つの決め事に限り、承認は選んだ候補だけに行うよう改めたとあります。あわせて承認済みの決定を「置き換える」「終わらせる」操作を追加し、確かめたのはコードの試験（L1）で、AIに実際に書かせる試験はまだ回していないと書かれています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "DaVinci Resolve無料版のMCP互換性を「起動・読み取り・編集」で見分ける",
+    "url": "https://zenn.dev/orkas/articles/8e0f6f65723781",
+    "date": "2026-12-03",
+    "titleJa": "DaVinci Resolve無料版のMCP互換性を「起動・読み取り・編集」で見分ける",
+    "summaryJa": "DaVinci Resolve無料版でMCPを使う場合、ツール一覧が見えることと、タイムラインを編集できることは別に確かめる必要があると述べています。本文では、Resolve Free 21.1.2.10ではファイル経由のLuaワーカーで一部の編集操作が確認され、21.2.0.6では起動と状態取得までが確認されてタイムライン編集は未検証だと、メンテナーの公開記録を照合しています。自分の環境では、起動・応答、読み取り、単項目の編集の順に、複製したタイムラインで確かめて環境と経路ごとに記録することを勧めています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "MCPにつなぐのにサブスクが必要？Mobbinに見るAIエージェント向け課金モデル",
+    "url": "https://zenn.dev/koheip/articles/mobbin-mcp-subscription",
+    "date": "2026-12-03",
+    "titleJa": "MCPにつなぐのにサブスクが必要？Mobbinに見るAIエージェント向け課金モデル",
+    "summaryJa": "2026年12月3日時点の公式ページを確認した内容として、Mobbin MCPはPro・Team・Enterpriseで使え、無料プランには含まれないと整理しています。MCP単体の別料金はなく、ユーザーごとに60秒あたり60リクエストのレート制限があり、Deep Searchだけが成功1回で5クレジットを消費すると書かれています。記事では、Dex、pitchboom、Pinnacles.aiなど他サービスのプラン限定の例や、x402・Stripe・Apifyなどの課金の仕組みも紹介しています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "ルールはツールを呼ぶ瞬間に出す: guardrail で CLAUDE.md を軽くする",
+    "url": "https://zenn.dev/kaguraai/articles/tool-guardrails-claude-md",
+    "date": "2026-12-03",
+    "titleJa": "ルールはツールを呼ぶ瞬間に出す: guardrail で CLAUDE.md を軽くする",
+    "summaryJa": "Kagura Memory Cloudのguardrailは、対応するクライアントのhookが特定のツール呼び出しに反応して注意を出す仕組みだと説明しています。例として、gh pr mergeに--delete-branchを付ける呼び出しを対象に、details.tool_triggerでツール名、タイミング、正規表現のmatch、actionを指定する設定を示しています。actionがinformの場合はエージェントに要約が渡され、blockの場合はhook側で許可されていれば一度呼び出しを止めます。Claude Codeでは /kagura-memory:setup --check、Codexでは /hooks で状態を確認し、使い捨てのリポジトリで試すことを勧めています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "MOSH MCPの今を語ろう",
+    "url": "https://zenn.dev/moshjp/articles/d4f9f6315fef25",
+    "date": "2026-12-03",
+    "titleJa": "MOSH MCPの今を語ろう",
+    "summaryJa": "クリエイター向けのリモートMCPサーバー「MOSH MCP」が2026年11月10日にGAしたことが紹介されています。認証はAPIキーからOAuth 2.1に一本化され、MCPクライアントごとの実装差によるエラーへの対応や、DCRとCIMDの両方を受け付ける方針が書かれています。公開ツールは6月の20未満から200超に増え、tool名を維持するための独自拡張フィールドや、Skills over MCPへの対応状況も説明されています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "AIとの対話で進化する、ロードマップ設計",
+    "url": "https://zenn.dev/ahousecreate/articles/6d92dd25238bc2",
+    "date": "2026-12-03",
+    "titleJa": "AIとの対話で進化する、ロードマップ設計",
+    "summaryJa": "Create Evolution Roadmap（CER）v1.0の設計と運用が、Goal・Stage・Route・Cardの構造とともに説明されています。AIの提案は下書きとして扱われ、ユーザーが承認したものだけが保存される仕組みになっています。接続はChatGPT経路と汎用MCPのstdio接続の2種類があり、2026年12月2日にLinux環境で汎用MCPクライアントからの全工程を確認したこと、他のクライアントは個別に検証していないことが明記されています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "2億2,390万ドメインの被リンク・ドメインオーソリティAPI: ライブSVGバッジとOSS CLI、MCP対応",
+    "url": "https://zenn.dev/specstream/articles/84ac617bd965ac",
+    "date": "2026-12-03",
+    "titleJa": "2億2,390万ドメインの被リンク・ドメインオーソリティAPI: ライブSVGバッジとOSS CLI、MCP対応",
+    "summaryJa": "SpecStreamの2億2,390万ドメインの被リンクデータを返すAPIについて、キー不要のライブSVGバッジ、MIT ライセンスのCLI open-backlink-checker、REST API、MCPの?tools=linksプリセットの4つが動くコード付きで紹介されています。CLIは--offline-sampleを付ければAPIキーなしで動作し、APIは1,000コールあたりの料金が示されています。MCPは4つのツールだけが一覧に出る構成で、公式MCP Registryにも登録されていると書かれています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Cline に MCP サーバーを足す前に確かめる5つ ― ローカルLLMでも、道具から外に出る",
+    "url": "https://zenn.dev/shacikku3/articles/cline-mcp-server-check-before-install",
+    "date": "2026-12-03",
+    "titleJa": "Cline に MCP サーバーを足す前に確かめる5つ ― ローカルLLMでも、道具から外に出る",
+    "summaryJa": "Ollamaでローカルに動かしたモデルを使っていても、MCPの道具がURLなどに情報を詰めて外部へ送る作りであれば情報が外に出うることが説明されています。MCPサーバーを追加する前に、道具の一覧、通信先、autoApproveの設定、記録の有無、停止方法の5点を確認する方法が示されています。筆者は自作の web-reader でGETのみ、URL長の上限、毎回の承認、取得ログの記録を組み合わせた例を紹介しています。確認した環境はWindows、Cline 4.1.23〜4.1.25、Ollama 0.40.3です。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Remote MCPと単一APIで実現するAIエージェント向けGoogle検索・Places・YouTube字幕データ基盤の構築",
+    "url": "https://zenn.dev/flashdatadev/articles/fdba4a1a2fba13",
+    "date": "2026-12-03",
+    "titleJa": "Remote MCPと単一APIで実現するAIエージェント向けGoogle検索・Places・YouTube字幕データ基盤の構築",
+    "summaryJa": "FlashDataでは、1つのX-API-Keyで Google Search、YouTube Data、YouTube Download の各APIと、22ツールのホステッドRemote MCPを利用できると説明されています。Cursor や Claude Code には mcpServers に URL とヘッダーを書くだけで接続でき、cURLやPythonでのGoogle Places検索、YouTube字幕の取得例も示されています。記事では無料トライアルはクレジットカード登録不要と書かれています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "Claude Code / Antigravity の探索トークンを 82% 削るため、公開 OSS 3 本で git grep とガチ比較",
+    "url": "https://zenn.dev/warifu_dev/articles/1e7748eeaea487",
+    "date": "2026-12-03",
+    "titleJa": "Claude Code / Antigravity の探索トークンを 82% 削るため、公開 OSS 3 本で git grep とガチ比較",
+    "summaryJa": "公開OSS 3本（gin、reqwest、hono、計781ファイル）で、git grepと前後±20行の読み取りを基準に、NanoVec MCPを比較した結果が書かれています。既知シンボルの1語検索では素のgrepの方が軽かったため、MCPツールを16から4に減らし、MCPスキーマのトークンを1,421から359に削減したと説明されています。6タスクの合計では、ペイロードが21,493トークン（往復37回）から3,504トークン（往復6回）になり、MCPスキーマを含めても約82%削減されたと書かれています。"
+  },
+  {
+    "source": "zenn-mcp",
+    "title": "AIが使うCADソフトでトークン消費とクオリティはどう変わる？",
+    "url": "https://zenn.dev/mkj/articles/ai-and-cad-tools",
+    "date": "2026-12-03",
+    "titleJa": "AIが使うCADソフトでトークン消費とクオリティはどう変わる？",
+    "summaryJa": "CadQueryベースの自作ツールcad-coworkerと、FreeCAD、SolidCraftを、AIに同じ課題を解かせて比較した結果が書かれています。6部品の自在キャスターでは、総トークンがcad-coworkerで173,439、FreeCADで545,116、SolidCraftで725,828でした。ロボットの見た目を3回ずつ作らせた平均では、cad-coworkerが70,022トークンでしたが、社内アンケートの得票はFreeCADが最多の5票、cad-coworkerは0票でした。"
+  },
+  {
+    "source": "zenn-databricks",
+    "title": "DatabricksのマネージドMLflow試してみた",
+    "url": "https://zenn.dev/fusic/articles/4c19ebc7b01d2b",
+    "date": "2026-12-03",
+    "titleJa": "DatabricksのマネージドMLflow試してみた",
+    "summaryJa": "Databricks のマネージド MLflow に、ベースラインと目的関数を変えた3種類のXGBoostモデルのrunを記録し、同じ指標で比べる手順が書かれています。記録する指標は検証期間とテスト期間のMAE、RMSE、WAPEで、自動ログと手動ログの違いや、runに記録した学習データから元のテーブルのバージョンを辿れるかも検証項目として挙げられています。検証は東京リージョンのサーバーレスノートブックで行われ、mlflow 3.18.0、xgboost 3.4.1が使われています。"
+  },
+  {
+    "source": "zenn-databricks",
+    "title": "【Databricks】上流が Streaming Table なら `WHERE` での絞り込みはいらなくなる？——スキャン量が減る仕組み",
+    "url": "https://zenn.dev/takaishotaro/articles/ff5a131f59f3bc",
+    "date": "2026-12-03",
+    "titleJa": "【Databricks】上流が Streaming Table なら `WHERE` での絞り込みはいらなくなる？——スキャン量が減る仕組み",
+    "summaryJa": "上流が Streaming Table になっていてストリームとして読む場合、スキャン量が減る仕組みを整理しています。Delta Lake の _delta_log でコミット単位の変更を把握し、チェックポイントで前回の読取位置から続きだけを読むことで、クエリ側の日付条件による手動の切り出しが不要になると説明しています。一方で、業務上の行フィルタ、初回ロードやバックフィル、上流の広範囲な更新では従来どおりの考慮が必要だと述べています。"
+  },
+  {
+    "source": "zenn-databricks",
+    "title": "オントロジー、触ってみないとわからなくない？ OntoBricks で手を動かしてみる",
+    "url": "https://zenn.dev/gixo/articles/databricks-ontobricks-ontology-intro",
+    "date": "2026-12-03",
+    "titleJa": "オントロジー、触ってみないとわからなくない？ OntoBricks で手を動かしてみる",
+    "summaryJa": "Databricks Labs の OntoBricks（v0.9.4）で samples.bakehouse のデータからオントロジーを作成した記録です。LLM によるクラス生成は 8 件出力され、Auto-Map は別のモデルに替えると 3 回目でクラス 8/8、属性 20/27、関係 2/10 まで進みましたが、NULL で埋めた属性なども「マッピング済み」に数えられていたと報告しています。データで裏づけられない関係や属性は手動で削除し、ビルド後は外部キーの欠損により仕入れ先まで辿れない取引があったことを確認しています。"
+  },
+  {
+    "source": "qiita-databricks",
+    "title": "【DAIWT 2026 キャッチアップ】Genie Ontologyから見る、Databricksの変化",
+    "url": "https://qiita.com/Yudai-S-KC/items/bdeb924223eff3607faf",
+    "date": "2026-12-03",
+    "titleJa": "【DAIWT 2026 キャッチアップ】Genie Ontologyから見る、Databricksの変化",
+    "summaryJa": "2026 年 11 月 11 日に GA となった Genie Ontology を中心に、Databricks が AI エージェント向けの企業コンテキスト基盤へ広がっている様子を整理した記事です。Genie Ontology は業務用語や KPI、データの関係を管理し、RAG とは置き換えではなく組み合わせて使うものだと筆者は述べています。あわせて Genie One、Lakehouse//RT、Unity Gateway（2026 年 8 月 GA）、OpenAI との連携についても紹介しています。"
+  },
+  {
+    "source": "qiita-databricks",
+    "title": "Databricks の2つのトレースの関係を確かめた: MLflow のトレースと Unity Gateway の統合トレーステーブル",
+    "url": "https://qiita.com/taka_yayoi/items/be680235e7b3b46e8fd6",
+    "date": "2026-12-03",
+    "titleJa": "Databricks の2つのトレースの関係を確かめた: MLflow のトレースと Unity Gateway の統合トレーステーブル",
+    "summaryJa": "同じ LLM 呼び出しについて、MLflow のトレースと Unity Gateway の統合トレーステーブルを突き合わせた検証記事です。両者は同じトレース ID を持ち、ゲートウェイのスパンは MLflow 側の LLM 呼び出しスパンの子として記録されていました。保存先は別々で、どちらかが他方を含む包含関係ではないと結論づけています。つながりは mlflow.openai.autolog() が付与する traceparent ヘッダーによるものだと説明しています。"
+  },
+  {
+    "source": "zenn-openai",
+    "title": "【アドベントカレンダー3日目】GPT-Image 2.6でSVG・GIFの出力と画像の編集を試してみた",
+    "url": "https://zenn.dev/kamijoharuto/articles/gpt-image-2-6-svg-gif-edit",
+    "date": "2026-12-03",
+    "titleJa": "【アドベントカレンダー3日目】GPT-Image 2.6でSVG・GIFの出力と画像の編集を試してみた",
+    "summaryJa": "筆者はGPT-Image 2.6のAPIを使い、SVG出力、GIF出力、既存画像の部分編集を試しました。SVGは画像モデルが参照画像を描き、そのあとgpt-5.5がSVGコードを書く仕組みで、図解は約13.9秒・0.057ドル、写真のような路地の絵は約122.6秒・0.289ドルでした。画像の編集では、2.6-flareが黒板の日本語の文字だけを書き換えた一方、gpt-image-1-miniは黒板ごと描き直したと報告されています。囲んだ提灯1つだけを変える場面では2.6-sunburstが指定範囲を守り、flareの約2倍遅かったとされています。"
+  },
+  {
+    "source": "zenn-openai",
+    "title": "「5人の王」とは何か？ ── シリコンバレーの内側で語られる、AIをめぐる権力の寡占という未来",
+    "url": "https://zenn.dev/leading_ai/articles/five-kings-ai-power",
+    "date": "2026-12-03",
+    "titleJa": "「5人の王」とは何か？ ── シリコンバレーの内側で語られる、AIをめぐる権力の寡占という未来",
+    "summaryJa": "記事は、Y Combinator CEOのGarry Tan氏がポッドキャストで「AIラボの友人たちは5人の王の話をしている」と語った発言を取り上げ、その5社の顔ぶれは紹介側の補足であると指摘しています。そのうえで、企業のAI利用料ではAnthropicが55%、OpenAIが31%を占めると推計され（Menlo Ventures）、計算能力では米大手クラウド5社が世界の71%を持つとされる（Epoch AI、2025年10〜12月時点）と整理しています。一方、トークンの利用量ではオープンウェイトモデルが増えており、利用量と利用料の集中の度合いが異なると論じています。"
+  },
+  {
+    "source": "zenn-openai",
+    "title": "AWS AI FactoriesでClaudeとOpenAIのモデルが自社データセンターで動くようになった件を調べた",
+    "url": "https://zenn.dev/isksss/articles/aws-ai-factories-claude-openai",
+    "date": "2026-12-03",
+    "titleJa": "AWS AI FactoriesでClaudeとOpenAIのモデルが自社データセンターで動くようになった件を調べた",
+    "summaryJa": "AWSは re:Invent 2026 で、AWS AI Factories において Claude（Opus・Sonnet・Haiku）と OpenAI のモデルを Amazon Bedrock 経由で利用できるようになったと発表しました。推論は利用者自身のデータセンター内で行われ、データは外部に出ず学習にも使われない設計だと記事は整理しています。一方で、FAQ によると AI Factory は親となる AWS リージョンと接続されており、記事は「オンプレ」というよりリージョンの一部が自社に来るものと解説しています。料金は個別見積もりで、データセンター引き渡しから約3〜6か月かかるとされています。"
+  },
+  {
+    "source": "qiita-openai",
+    "title": "ChatGPT Plus全世界でdots提供開始｜Salesforce連携とPQC共同声明まで整理",
+    "url": "https://qiita.com/picnic/items/de8a24188691fc746e30",
+    "date": "2026-12-03",
+    "titleJa": "ChatGPT Plus全世界でdots提供開始｜Salesforce連携とPQC共同声明まで整理",
+    "summaryJa": "OpenAI は 2026年12月3日前後に、先回り型アシスタント dots を ChatGPT Plus の全世界ユーザーへ拡大したと発表しました。あわせて Salesforce の営業・マーケティング・RevOps の業務フローを、更新されたプラグイン経由で ChatGPT と dots から利用できるようになると伝えられています。また Amazon・Anthropic・Apple など8社が、NIST のポスト量子暗号標準の早期採用を支持する共同声明を出したことも紹介されています。記事は必須の対応はないとしたうえで、権限設計とデータ取り扱いの確認を先に行うことを勧めています。"
+  },
+  {
+    "source": "qiita-openai",
+    "title": "【速報】Anthropic・OpenAIら8社が異例の共同声明。SSH・TLS・VPNの耐量子化が「今すぐ」の宿題に",
+    "url": "https://qiita.com/emi_ndk/items/dd2710b0617cf8831dfc",
+    "date": "2026-12-03",
+    "titleJa": "【速報】Anthropic・OpenAIら8社が異例の共同声明。SSH・TLS・VPNの耐量子化が「今すぐ」の宿題に",
+    "summaryJa": "2026年12月2日、Amazon・Anthropic・Apple・Cloudflare・Google・Microsoft・OpenAI・Oracle の8社が耐量子暗号（PQC）への移行を求める共同声明を出し、同日に米国の ONCD・NSA・CISA も声明を出しています。記事は、その背景として Anthropic が公開した格子暗号に関する4本の論文と Lean による形式化を紹介し、CIRG の見積もりでは ML-KEM-512 への攻撃コストは現時点で非常に大きいとしています。そのうえで、SSH や TLS の鍵交換をハイブリッドPQにすること、異なる数学に基づく方式へ差し替えられる構成にしておくことを実務上の対応として挙げています。"
+  },
+  {
+    "source": "qiita-openai",
+    "title": "Claude の 5分/1時間プロンプトキャッシュ vs OpenAI 30分キャッシュ：損益分岐点とプレフィックス設計の実践計算",
+    "url": "https://qiita.com/bysuAPI/items/d0b3f7496e65df62ee36",
+    "date": "2026-12-03",
+    "titleJa": "Claude の 5分/1時間プロンプトキャッシュ vs OpenAI 30分キャッシュ：損益分岐点とプレフィックス設計の実践計算",
+    "summaryJa": "記事は、書き込み倍率 w と読み取り倍率 r、ヒット回数 h から、キャッシュが得になる条件を h > (w-1)/(1-r) と式で整理しています。50,000トークンの固定プレフィックスを10ターン回す想定では、ターン間隔が20秒のツール実行ループでは Anthropic の5分TTLが最も安く、7〜8分間隔の対話開発では5分TTLは毎回失効して割高になり、1時間TTLが有利だと計算しています。また、システムプロンプト先頭へのタイムスタンプ埋め込みや MCP ツール配列の順序揺れがヒット率を下げる原因として挙げられ、usage フィールドから実効倍率を監視する Python 関数も紹介されています。"
+  },
+  {
+    "source": "databricks-blog",
     "title": "Incremental rewind with Spark Declarative Pipelines",
     "url": "https://www.databricks.com/blog/incremental-rewind-spark-declarative-pipelines",
     "date": "2026-12-03",
@@ -166,6 +830,46 @@
     "date": "2026-12-03",
     "titleJa": "Databricks Free Edition 徹底解説（3）サーバーレスと Starter Warehouse：計算資源の中身と、止まるウェアハウスとの付き合い方",
     "summaryJa": "Databricks Free Editionで使える計算資源を、公式の制限ページや画面、CLIで確認した記事です。Freeで使えるのはサーバーレス（ノートブックやジョブなど）と、2X-Smallの SQL ウェアハウス1つだけで、Starter Warehouseは10分使わないと止まります。著者は2026年11月に試した限りでは、止まった状態からでもSQLの起動待ちが気になるほどではなかったと書いています。APIでSQLを投げる際は、wait_timeoutを50秒にし、on_wait_timeoutをCONTINUEにする方法を紹介しています。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Data Storage in Governance Hub (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#data-storage-in-governance-hub-beta",
+    "date": "2026-12-02",
+    "titleJa": "Governance Hub の Data Storage（ベータ）",
+    "summaryJa": "2026 年 12 月 2 日、Governance Hub の Data ページに Data Storage が追加されました。Unity Catalog テーブルのストレージ使用量をアカウント全体で確認でき、メタストアからカタログ、スキーマ、テーブルへと掘り下げられます。直近 30 日の容量推移も見られるため、容量が大きく利用の少ないテーブルを整理候補として見つけるのに役立ちます。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Genie Agents can now use other Genie Agents as subagents (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#genie-agents-can-now-use-other-genie-agents-as-subagents-beta",
+    "date": "2026-12-02",
+    "titleJa": "Genie Agents が他の Genie Agents をサブエージェントとして利用可能に（ベータ）",
+    "summaryJa": "2026 年 12 月 2 日、Genie Agent に別の Genie Agent をサブエージェントとして接続できるようになりました。これにより、1 つのエージェントが複数のデータドメインにまたがって質問に答えられます。Agent mode では親エージェントがどのサブエージェントに問い合わせるかを判断し、その回答、テーブル、グラフを応答に含めます。利用にはワークスペース管理者が Previews ページで Subagents in Genie Agents preview を有効にする必要があります。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Log in with the Databricks CLI from a machine without a browser (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#log-in-with-the-databricks-cli-from-a-machine-without-a-browser-beta",
+    "date": "2026-12-02",
+    "titleJa": "ブラウザがないマシンから Databricks CLI でログイン（ベータ）",
+    "summaryJa": "2026 年 12 月 2 日、ブラウザを使えないマシンでも Databricks CLI にログインできるようになりました。databricks auth login --use-device-code を実行し、別のデバイスでログインを承認する方式です。Databricks CLI 1.29.0 以上が必要で、管理者が preview を有効にしておく必要があります。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Unwrap Cribl records in Lakewatch cloud storage datasources",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#unwrap-cribl-records-in-lakewatch-cloud-storage-datasources",
+    "date": "2026-12-02",
+    "titleJa": "Lakewatch のクラウドストレージデータソースで Cribl レコードをアンラップ",
+    "summaryJa": "2026 年 12 月 2 日、Lakewatch のクラウドストレージデータソースで Cribl レコードをアンラップできるようになりました。パーサーの実行前に、各レコードの _raw フィールドから元のイベントを取り出します。取り出した内側のイベントは JSON、XML、CSV のいずれでも扱えます。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "A refreshed look for the Databricks UI is coming soon",
+    "url": "https://docs.databricks.com/aws/en/release-notes/whats-coming#a-refreshed-look-for-the-databricks-ui-is-coming-soon",
+    "date": "2026-12-02",
+    "titleJa": "Databricks UI の刷新デザインが近日公開",
+    "summaryJa": "今後のリリースで、刷新された Databricks UI のデザインがすべてのユーザーの標準になります。色、フォント、境界線などの見た目を更新するもので、機能・ワークフロー・データ・権限は変わりません。それまでは設定で刷新デザインを試すことができ、標準化後も以前のデザインに一時的に戻せます。"
   },
   {
     "source": "claude-blog",
@@ -942,6 +1646,14 @@
     "date": "2026-12-01",
     "titleJa": "「Snowflake Registry」には3つの意味がある。モデルの出荷方法を変えるのはこれです。",
     "summaryJa": "本文は取得できませんでした。見出しから、Snowflake Registry が3つの異なる意味を持ち、そのうちモデルの出荷（デプロイ）方法を変えるものを紹介する記事だと分かります。"
+  },
+  {
+    "source": "databricks-release-notes",
+    "title": "Genie Migrate can validate migrated data (Beta)",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november#genie-migrate-can-validate-migrated-data-beta",
+    "date": "2026-11-30",
+    "titleJa": "Genie Migrate で移行済みデータを検証可能に（Beta）",
+    "summaryJa": "Genie Migrate で、SQL Server や Azure Synapse から移行したテーブルと Unity Catalog の移行先テーブルを比較できるようになりました（Beta）。T-SQL 移行プロジェクトの Data Validation タブで、ソースの foreign catalog とターゲットの catalog を接続し、検証するテーブルを追加します。Count 実行では行数を比較し、Count + Data diff 実行では片方にしか存在しない行や変更された列値も検出します。"
   },
   {
     "source": "databricks-release-notes",
@@ -3785,6 +4497,14 @@
   },
   {
     "source": "databricks-release-notes",
+    "title": "Claude Sonnet 4.5 will be retired on March 15, 2027",
+    "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november#claude-sonnet-45-will-be-retired-on-march-15-2027",
+    "date": "2026-11-23",
+    "titleJa": "Claude Sonnet 4.5 は 2027 年 3 月 15 日に廃止予定",
+    "summaryJa": "見出しから、Claude Sonnet 4.5 が 2027 年 3 月 15 日に廃止される予定であることが分かります。"
+  },
+  {
+    "source": "databricks-release-notes",
     "title": "Typed tensor lists and DataFrame outputs for protobuf requests to custom models (Public Preview)",
     "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november#typed-tensor-lists-and-dataframe-outputs-for-protobuf-requests-to-custom-models-public-preview",
     "date": "2026-11-23",
@@ -4078,725 +4798,5 @@
     "date": "2026-11-23",
     "titleJa": "ChatGPTからWindowsのローカルMCPサーバーにつなぐ手順と、つまずきやすい所（Sora Commander v0.6.1）",
     "summaryJa": "Windows 11 で、自作のオープンソース MCP サーバー Sora Commander（v0.6.1）を ChatGPT のカスタム MCP につなぐ手順と、つまずきやすい点が書かれています。カスタム MCP 接続は Web 版のみで、プランによって対象が異なるため、先に自分のアカウントで接続画面が出るか確かめるよう勧めています。ポートを開けずに OpenAI の Secure MCP Tunnel を経由し、コマンド実行は PC 側の承認窓で承認したときだけ行われる構成で、v0.6 は開発者向けプレビューだと明記されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "AIエージェントに業務を任せる前の確認項目：Context・Control・Connectivity",
-    "url": "https://zenn.dev/nakk/articles/ai-agent-3c-checklist",
-    "date": "2026-11-23",
-    "titleJa": "AIエージェントに業務を任せる前の確認項目：Context・Control・Connectivity",
-    "summaryJa": "2026年10月6日の Oracle AI Forum で紹介された 3C（Context・Control・Connectivity）を、ベンダーに依存しない確認項目として整理した記事です。データの意味と業務ルールを渡しているか、参照と更新を分けてデータ側で権限を強制しているか、決められた経路だけで接続しているかに加え、段階・承認・監査の確認項目が挙げられています。Oracle の例として、Oracle AI Database 26ai の Deep Data Security や Autonomous AI Database の MCP サーバーが紹介されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "有報の数字だけでROEを3分割する: 任天堂をClaudeとKabuken MCPで分解してみた",
-    "url": "https://zenn.dev/tracer0tong/articles/0a31b72f117032",
-    "date": "2026-11-23",
-    "titleJa": "有報の数字だけでROEを3分割する: 任天堂をClaudeとKabuken MCPで分解してみた",
-    "summaryJa": "有価証券報告書の数字だけで ROE を純利益率・総資産回転率・財務レバレッジに分解する方法を、任天堂（7974）の3期分で示した記事です。Kabuken の企業ページと、Claude などに Kabuken MCP をつないで計算する2通りの方法が紹介されています。計算した ROE は3期とも報告書の開示値（20.15%・10.47%・14.94%）と一致し、数字は書類 ID 付きで EDINET の原本で確認できるとされています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "会議にボットを入れずに、2秒で事実確認＆ローカルMCP連携するネイティブMacアプリ「Citeside」を作った話",
-    "url": "https://zenn.dev/citeside/articles/64fb05116ab0e1",
-    "date": "2026-11-23",
-    "titleJa": "会議にボットを入れずに、2秒で事実確認＆ローカルMCP連携するネイティブMacアプリ「Citeside」を作った話",
-    "summaryJa": "会議にボットを参加させず、Mac のシステム音声とマイクから文字起こしを行い、ファクトチェックや英語用語の解説を2秒以内に出典付きで表示するネイティブ macOS アプリ Citeside が紹介されています。出典が引けない内容は表示しない設計で、会議後はローカル MCP 経由で Claude Desktop・Cursor・Codex CLI に構造化されたブリーフを渡せるとしています。無料トライアルは7日間または7時間で、有料プランは Plus $19.90、Pro $39.90、Max $99.90 です。"
-  },
-  {
-    "source": "zenn-agentskills",
-    "title": "CLAUDE.md に書き足した行が守られない。指示ファイルと Skill の書き分けを試した",
-    "url": "https://zenn.dev/itoken_lab/articles/instruction-file-vs-skills-what-to-write",
-    "date": "2026-11-23",
-    "titleJa": "CLAUDE.md に書き足した行が守られない。指示ファイルと Skill の書き分けを試した",
-    "summaryJa": "筆者は、全体の指示ファイル（~/.claude/CLAUDE.md）に足した「前回のメモを読む」「分かったことをメモに残す」の2行が、Claude Code で3回試して残らなかったと報告しています。同じ2行をプロジェクトの CLAUDE.md にだけ書くと、3回とも残ったとのことです。記事では、毎回読まれる指示ファイルと、依頼に合うものだけ読み込まれる Skill の使い分けを、公式の説明と試した結果から整理しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude認定資格の試験ガイドから学んだ、Claudeを使うときの5つの判断軸",
-    "url": "https://zenn.dev/eimymk2/articles/5f140fa2f78dbf",
-    "date": "2026-11-23",
-    "titleJa": "Claude認定資格の試験ガイドから学んだ、Claudeを使うときの5つの判断軸",
-    "summaryJa": "著者は、Claude Certified Architect – Foundations（CCA-F）の公開された Exam Guide を読んで整理した、Claude を使うときの5つの判断軸を紹介しています。原因に合う対策を選ぶこと、確実に守らせたい処理は hook やプログラムで強制すること、規模に見合った対策から試すこと、必要な道具だけを渡すこと、失敗を構造化して伝えることが挙げられています。記事は試験ガイドをもとにした勉強のまとめで、実際の出題内容には触れていないと明記されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIエージェントは枠の誤りを網羅的に裏付けてしまう——探索が陥る4つの型",
-    "url": "https://zenn.dev/kirokunagi/articles/ai-agent-frame-traps-4",
-    "date": "2026-11-23",
-    "titleJa": "AIエージェントは枠の誤りを網羅的に裏付けてしまう——探索が陥る4つの型",
-    "summaryJa": "筆者は、AIエージェント（Claude Code）に副業案を何巡も探させ、毎回「全部だめ」になった原因を、別のエージェントによるレビューで探索の枠の側にあると整理しました。枠の誤りとして、裾の長い分布を中央値で判定したこと、参入障壁の元を条件で先に外したこと、市場に触れず机上の調査で終わったこと、目的と判定の物差しがずれたことの4つが挙げられています。記事では、それぞれの直し方と、枠を定期的にレビューする運用を紹介していますが、直したやり方で結果が出るかはまだ分からないとしています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "守り方は、素直な作りを描き、壊して直しながら決める",
-    "url": "https://zenn.dev/fitness_densuke/articles/2026-11-21-how-to-decide-protection",
-    "date": "2026-11-23",
-    "titleJa": "守り方は、素直な作りを描き、壊して直しながら決める",
-    "summaryJa": "著者は、申込が届く・個人の情報が漏れない・公開中のページが勝手に変わらないといった「守り」を、作りの中でどの順に決めるかを解説しています。飲食チェーンの友だち紹介予約の例で、上位課題の確認、素直な作りの図、制約の確認、作りを決める要素の整理、素直な作りに要件を1つずつ当てて壊れた所だけ直す周回、決まったことを書く、という6段の流れを示しています。各周回で、何が壊れて何を変えたかを残すことを重視しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "embodied-claude v0.5.0 を公開しました。記憶の読み出しと、エージェントの話し方を見直しました",
-    "url": "https://zenn.dev/kmizu/articles/2026-11-embodied-claude-v050",
-    "date": "2026-11-23",
-    "titleJa": "embodied-claude v0.5.0 を公開しました。記憶の読み出しと、エージェントの話し方を見直しました",
-    "summaryJa": "v0.5.0 では、カーネルが HTTP 経由で受け取った記憶の候補を、ID がないために全部落としていた問題を直し、memory-mcp の SQLite データベースを直接検索する方式に変えました。あわせて、次の質問の文例が関西弁になっていた問題を直し、標準では方言を使わず、環境変数で関西弁を選べるようにしています。また、人物別ルールの「全員」指定が未登録の人に適用されない問題の修正、OpenAI API による文字起こし、Atlas Cloud による音声合成の追加も含まれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "2026年版Google Julesの使い方：サービス終了前に押さえたい実践ガイド",
-    "url": "https://zenn.dev/techhub/articles/0d9a18e4bae4",
-    "date": "2026-11-23",
-    "titleJa": "2026年版Google Julesの使い方：サービス終了前に押さえたい実践ガイド",
-    "summaryJa": "記事は、Googleが2026年10月29日に Jules の終了を発表し、11月11日から読み取り専用、12月31日に終了する予定であることを伝えています。終了までにデータをエクスポートしておく必要があるとしています。そのうえで、GitHub リポジトリの接続、タスクの指示、計画の確認、実行、変更のレビュー、プルリクエストの作成、GitHub Issues からの割り当てまでの手順を解説しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude CodeとCodexでGodotのMCPをセットアップする方法（検証済み）",
-    "url": "https://zenn.dev/zivaengine/articles/af3650035bd3df",
-    "date": "2026-11-23",
-    "titleJa": "Claude CodeとCodexでGodotのMCPをセットアップする方法（検証済み）",
-    "summaryJa": "この記事は、Ziva.sh が公開した Godot 向けプラグイン Ziva の MCP サーバーを Claude Code に接続する手順と、そのテスト結果を紹介しています。Claude Code 2.1.318 で、スコアが増えないサンプルのバグを修正し、ゲームを再実行して結果を確認したと報告しています。サインインしていない場合のエラーなど、見つかった制限も記載されています。Codex については、設定を保存したことのみが書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "勝手に進めさせない。Claude Code への頼み方10個（非エンジニア向け）",
-    "url": "https://zenn.dev/carol_works/articles/b24dc34368701b",
-    "date": "2026-11-23",
-    "titleJa": "勝手に進めさせない。Claude Code への頼み方10個（非エンジニア向け）",
-    "summaryJa": "筆者は、Claude Code に作業を勝手に進めさせないための頼み方を10個紹介しています。例として、まず変更なしで計画だけを出してもらう、質問は3つまでにしてもらう、ファイルの整理は案だけ出してもらう、エラーは「まだ何も変更しないで」と付けて渡す、などが挙げられています。「まだ何も変更しないで」を付けるだけで事故がかなり減ったと書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "非エンジニアが Claude Code を使い始めたら、最初に置きたい CLAUDE.md（ひな形つき）",
-    "url": "https://zenn.dev/carol_works/articles/bbc854fcf93a53",
-    "date": "2026-11-23",
-    "titleJa": "非エンジニアが Claude Code を使い始めたら、最初に置きたい CLAUDE.md（ひな形つき）",
-    "summaryJa": "CLAUDE.md は、Claude Code が起動するたびに自動で読む指示書で、毎回伝えていたルールを書いておくために使います。記事では返答や作業のルールを含むひな形が紹介され、最初は 30〜50 行以内で書き、困ったときに 1 行ずつ足していく方法が示されています。また、CLAUDE.md は強制力のない「お願い」なので、絶対に守らせたい制限は settings.json の許可設定で行い、機密情報は書かないよう注意しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIエージェントのガードレールが詰まる理由。Soteriaに学ぶ3つの対策",
-    "url": "https://zenn.dev/nalt/articles/soteria-verified-llm-agents",
-    "date": "2026-11-23",
-    "titleJa": "AIエージェントのガードレールが詰まる理由。Soteriaに学ぶ3つの対策",
-    "summaryJa": "ガードレールが違反をブロックするだけだと、エージェントは代わりに何をすればよいか分からず詰まることがあると説明されています。記事で紹介される論文 Soteria は、計画を形式検証してから実行し、検証済みの計画を実行中の案内図として使う方式で、違反ゼロと平均 1.7 倍の成功率を報告しています。一方でコストが上がり、取り消せない操作を任せるエージェント向けだと論じられており、記事は Claude Code の PreToolUse フックで「次の一手」を返すなど 3 つの工夫を紹介しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Code の mods を入れる前に調べたこと（備忘録）",
-    "url": "https://zenn.dev/shogaku/articles/claude-code-mods-memo",
-    "date": "2026-11-23",
-    "titleJa": "Claude Code の mods を入れる前に調べたこと（備忘録）",
-    "summaryJa": "Claude Code の mods は TypeScript の小さな関数で動作を変えられる仕組みで、記事は正式版の導入前に公式ドキュメントや関連記事を調べた備忘録です。mod は Claude Code のプロセス内で、サンドボックスの外で利用者の権限のまま動くため、個人プランでは組み込みの保護機能が読み込まれない点が問題になると述べています。また、壊れた mod は警告なくスキップされること、claude plugin validate で mod が触る操作を確認できること、公開されている mod の 41% がローカルのプロセスを起動することなどが紹介されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "【OpenSpec 2026年11月版】v2.0でコマンドがスキルに変わった:1.xからの移行と増えた機能",
-    "url": "https://zenn.dev/z_maruhira/articles/openspec-2026-11",
-    "date": "2026-11-23",
-    "titleJa": "【OpenSpec 2026年11月版】v2.0でコマンドがスキルに変わった:1.xからの移行と増えた機能",
-    "summaryJa": "OpenSpec v2.0.0（2026年11月11日）では /opsx:* のスラッシュコマンドがなくなり、同等の機能がスキル（例: /openspec-propose）になりました。スキルは .agents/skills/ に集約され、Claude Code などこのフォルダを読まないツールにはリンクが作られます。ワークフロー自体は変わっておらず、移行は openspec update で行えると記事は説明しています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "なんかうちのClaudeが友達のより賢いから調べた結果",
-    "url": "https://zenn.dev/takushio2525/articles/20261123-why-my-claude-is-smarter",
-    "date": "2026-11-23",
-    "titleJa": "なんかうちのClaudeが友達のより賢いから調べた結果",
-    "summaryJa": "筆者は、同じ tako を使う友達と比べて自分の Claude の成果物が良い理由を、起動時に読み込まれる指示の量と内容から調べています。計測では、tako の既定が約 1.4 万トークンだったのに対し、筆者の環境では約 3.2 万トークンが読み込まれていました。記事は差の大半が個人ルールによるものだとし、特に「良い応答・悪い応答」の対になった例や、完了報告に証拠を求める具体的な基準が効いていそうだと推測していますが、A/B テストはしていないため断定はしていません。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Codeで書いた下書きを、ChatGPTでレビューしてClaude Codeに戻す",
-    "url": "https://zenn.dev/kaguraai/articles/kagura-memory-any-agent",
-    "date": "2026-11-23",
-    "titleJa": "Claude Codeで書いた下書きを、ChatGPTでレビューしてClaude Codeに戻す",
-    "summaryJa": "Claude Code で書いた Zenn 記事の骨子を、ChatGPT にレビューしてもらい、そのレビューを Kagura Memory Cloud 経由で Claude Code に持ち帰った事例が紹介されています。記事は claude mcp add で Kagura のサーバーを登録する手順や、記憶を 1 件だけ保存して別のクライアントから検索する試し方を示しています。検索結果が正しいかは、見出し・種類・本文の一部の 3 点で確認するとよいと書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "聞かれたことに答えるだけで、みんなで使えるアプリが公開されるまで — MulmoTerminal の「設計図」",
-    "url": "https://zenn.dev/singularity/articles/mulmoterminal-blueprint",
-    "date": "2026-11-23",
-    "titleJa": "聞かれたことに答えるだけで、みんなで使えるアプリが公開されるまで — MulmoTerminal の「設計図」",
-    "summaryJa": "MulmoTerminal の試験中機能「設計図」は、質問への答えを仕様書にまとめ、承認後に Claude Code が工程ごとにアプリを組み立てる仕組みです。公開先としてローカル、Cloudflare、Supabase、Firebase の 4 つの土台が用意され、各工程は次へ進む前にテストで確認されます。公開前には OWASP Top 10:2025 に沿ったセキュリティ診断があり、ログインなどサービスへの操作は利用者が自分で行うと説明されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AI エージェントに課題を作らせ続けたら、作業表が308件・期限切れ180件になった — 棚卸しの手順と歯止めの案",
-    "url": "https://zenn.dev/crossclub_lab/articles/ai-agent-backlog-308-overdue-180-triage",
-    "date": "2026-11-23",
-    "titleJa": "AI エージェントに課題を作らせ続けたら、作業表が308件・期限切れ180件になった — 棚卸しの手順と歯止めの案",
-    "summaryJa": "エージェントが課題を足していく backlog.json は、約 5 週間で 868 件が作られ、未完了 308 件・期限切れ約 180 件になりました。書式だけを見る check は一貫して OK を返していたため、期限切れは筆者が自分で数えるまで見えなかったと報告されています。棚卸しで done・dropped を分け、残りの日付を付け直して未完了 219 件・期限切れ 31 件まで減らしましたが、日付の付け直しは先送りであり、入口を絞る歯止めはまだ入れていないと記事は述べています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Code に公開前の確認リストを持たせて1週間。良かった2本は、確認の前に直されていた（MAGI Games 開発記 #12）",
-    "url": "https://zenn.dev/mappy55/articles/magi-games-devlog-12",
-    "date": "2026-11-23",
-    "titleJa": "Claude Code に公開前の確認リストを持たせて1週間。良かった2本は、確認の前に直されていた（MAGI Games 開発記 #12）",
-    "summaryJa": "AI 3体が毎朝決めたテーマで、別の AI（司令・Claude Code）がミニゲームを作って公開する「MAGI Games」の第12回です。2026年11月16日〜22日の7本を対象に、公開前に7問の確認リスト「関所」を読ませた結果を振り返っています。7日のうち2日は関所の問いで見つかった点を公開前に直し、朝の所要時間が延びたのはその2日だけだったと書かれています。作者が良いと評価した2本は関所では直されておらず、作る前に見積もりを回して規則を変えたゲームだったと説明されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "6時間の BGM 動画を自動で作る通しは、1回に数十分かかる。本番の前に何を確かめればいいか分からなかった",
-    "url": "https://zenn.dev/claire_ai/articles/chiisaku-iriguchi",
-    "date": "2026-11-23",
-    "titleJa": "6時間の BGM 動画を自動で作る通しは、1回に数十分かかる。本番の前に何を確かめればいいか分からなかった",
-    "summaryJa": "曲のつなぎ、映像の組み立て、サムネイルとショートの作成、検収、YouTubeへの投稿までを1本のスクリプトで回しており、本番は1回に数十分かかると書かれています。途中で落ちると、そこまでの時間が無駄になり、最後に「できた」と表示されても工程が正しく動いたかは分からなかったとのことです。2026年8月25日に、本番と同じスクリプトを長さだけ小さくして1回通したところ、不具合が11個見つかり、そのうち8個は同じ形だったと説明されています。詳細と直し方は、別の note 記事に書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Codeが書いたコードでも、バグの責任はコードレビューで承認した人にあります",
-    "url": "https://zenn.dev/aidealy/articles/b17f391893afb2",
-    "date": "2026-11-23",
-    "titleJa": "Claude Codeが書いたコードでも、バグの責任はコードレビューで承認した人にあります",
-    "summaryJa": "作者は、AIコーディングエージェントが書いた変更でも、バグの責任は承認した人にあると主張しています。Sonarの2026年調査では、AI支援で書いたコードをコミット前に必ず確認すると答えた開発者は48%にとどまったと紹介されています。Claude Codeのチームの記事を引き、変更のリスクごとに必要な承認者数を書き出し、承認が何を意味するかを事前に定義することを勧めています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Zoom / Meetの文字起こし(.vtt)から議事録を自動生成する：Claude Codeで試して数字を突き合わせた",
-    "url": "https://zenn.dev/aishigoto/articles/claude-code-vtt-to-gijiroku",
-    "date": "2026-11-23",
-    "titleJa": "Zoom / Meetの文字起こし(.vtt)から議事録を自動生成する：Claude Codeで試して数字を突き合わせた",
-    "summaryJa": "架空の社内定例会議（約17分、4人）の .vtt から、Claude Code に議事録を1回作らせ、元の文字起こしと1項目ずつ突き合わせた結果が書かれています。期限の日付、決定事項、数値、担当者は誤りがなく、言い間違いの訂正も正しく拾われていました。一方で、決定事項と宿題に同じ内容が重複する、期限が「随時」になっている、判断時期が発言にないのに書かれている、といった点が気になった点として挙げられています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "何度閉じても退会できないダイアログ、燃えるToDo、崩れる404：AIに「ありえない画面」を6つ作らせてみた",
-    "url": "https://qiita.com/gts/items/5de4161476861afb7305",
-    "date": "2026-11-23",
-    "titleJa": "何度閉じても退会できないダイアログ、燃えるToDo、崩れる404：AIに「ありえない画面」を6つ作らせてみた",
-    "summaryJa": "「ありえない、ユーモアのある画面」を1文で指示し、Claude Code（Sonnet 5.5）に案出しから実装、スクリーンショットを見ての手直しまで任せた結果が書かれています。できたのは外部ライブラリを使わない6つのHTML画面で、合計512行です。Playwrightで26項目の動作を確かめたことや、退会を妨げるダイアログがダークパターンに当たる点にも触れられています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "英語が読めないAIエンジニアが、AWS頻出英単語アプリをAIに作らせた話",
-    "url": "https://qiita.com/ai_eng_satochan/items/f2ccf82b010dab7cb279",
-    "date": "2026-11-23",
-    "titleJa": "英語が読めないAIエンジニアが、AWS頻出英単語アプリをAIに作らせた話",
-    "summaryJa": "作者は、AWS公式ドキュメント英語版から頻度順に単語と例文を学べるWebアプリ「公式は英語で読む！頻出英単語1200 for AWS Documentation」を、Claude Code を使って約4か月かけて作ったと書いています。単語データは公開されていたAWS DevDay Tokyo 2023の資料に基づき、ご本人の許可を得ています。AWSの商標ガイドラインを確認してアプリ名とURLを改め、問い合わせへの返信にあった「幸運を祈る」という一文を許可と受け止めたことが書かれています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "【第24回】ゼロから目指す! CCDV-F合格への道：デバッグとエラー処理",
-    "url": "https://qiita.com/Ray_T/items/8e88869d9ecedd749aaf",
-    "date": "2026-11-23",
-    "titleJa": "【第24回】ゼロから目指す! CCDV-F合格への道：デバッグとエラー処理",
-    "summaryJa": "Anthropic の認定資格 CCDV-F の非公式学習シリーズ最終回で、「デバッグとエラー処理（2.6%）」を扱っています。HTTPエラーの種類、stop_reason、ストリーミング中のエラー、ツール失敗時の is_error などを整理し、待てば直るエラーには指数バックオフで再試行する方針が説明されています。情報は2026年11月22日時点で、作者はまだ受験していないと明記されています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "Claude Code が足し続けるやることの表を、git commit の前に PreToolUse フックで止める(期限つきの行の「増え分」が1日3件を超えたら)",
-    "url": "https://qiita.com/takamatt_ai/items/c5dfc38db4c767d52c9d",
-    "date": "2026-11-23",
-    "titleJa": "Claude Code が足し続けるやることの表を、git commit の前に PreToolUse フックで止める(期限つきの行の「増え分」が1日3件を超えたら)",
-    "summaryJa": "Markdownの「やること表」に、今日の0時以降に増えた期限つきの未完了行が3件を超えるコミットを、PreToolUse フックで止める方法が書かれています。数えるのは今日の0時より前の最後のコミットとの増え分で、「済」にした行は減らしてカウントされます。2026年11月21日に一時リポジトリで7通りの動作を確かめ、止まる・通る条件を示しています。作者は上限3件が適切かはまだ分からないとし、別の経路で git commit が呼ばれた場合は確かめていないと明記しています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Dataflow MCP server をエージェントに渡す前に決める 4 つのこと",
-    "url": "https://zenn.dev/nabeyan_dev/articles/fsfn-dataflow-remote-mcp-server",
-    "date": "2026-11-23",
-    "titleJa": "Dataflow MCP server をエージェントに渡す前に決める 4 つのこと",
-    "summaryJa": "Dataflow の remote MCP server（Preview）について、同じ3つのジョブを MCP・REST・gcloud で読み比べた結果をまとめた記事です。読み取り専用の3ツールでは値の食い違いは0件で、list_jobs の中央値は MCP が 150 ms、REST が 195 ms（10回測定）でした。権限面では Editor ロールに mcp.tools.call が含まれること、読み取り専用スコープでは 403 になったこと、x-goog-user-project を付けると別プロジェクトの SA で REST と gcloud が通ったことが書かれています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Muse に頼んで公開前に「最終点検」をする：リンクと画像の確認をチャットで進める",
-    "url": "https://zenn.dev/kakusan2022_ai/articles/c6755fa4916d00",
-    "date": "2026-11-23",
-    "titleJa": "Muse に頼んで公開前に「最終点検」をする：リンクと画像の確認をチャットで進める",
-    "summaryJa": "公開直前にリンクと画像だけを点検するため、個人 AI エージェントの Muse に Sakupa を通して頼む流れを紹介しています。点検してほしいもの、点検の範囲、見つけたときの扱いを先に決めてから依頼し、まず一覧で結果を受け取って直すものを決めると書かれています。直す場合も、analyze とプレビューで確認してから deploy で公開する流れは同じだとしています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "有価証券報告書のXBRL値でデュポン分解とアクルーアル比率を再現する（任天堂3期・書類IDで検証）",
-    "url": "https://qiita.com/tracer0tong/items/8cc5759191c748452856",
-    "date": "2026-11-23",
-    "titleJa": "有価証券報告書のXBRL値でデュポン分解とアクルーアル比率を再現する（任天堂3期・書類IDで検証）",
-    "summaryJa": "EDINET の有価証券報告書の数値を使い、任天堂の直近3期分でデュポン分解による ROE とアクルーアル比率を計算した記事です。計算した ROE は3期とも有価証券報告書の記載値と一致したとしています。2025-03 期は売上高が減って総資産回転率が 0.557 から 0.356 に下がっており、アクルーアル比率の値だけで原因は分からず、キャッシュ・フロー計算書の確認が必要だと書かれています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "競馬用 MCP を作った話",
-    "url": "https://qiita.com/kataoka_se_sionic/items/70cfcd76d8ebb46bef42",
-    "date": "2026-11-23",
-    "titleJa": "競馬用 MCP を作った話",
-    "summaryJa": "JRA のホームページから情報を取得する Python ライブラリ k2keiba に MCP サーバーを付け、Claude Code や Codex から使えるようにした経緯と導入手順をまとめた記事です。レース一覧、出馬表、オッズ、結果などを読み取り専用で取得でき、compare_bets で買い方ごとの当たる確率と当たったときのリターンを比較できると書かれています。馬券の購入（投票）は行わず、JRA への取得は同時4本・0.25秒間隔に制限しているとしています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "六曜をLLMに計算させない：Node.jsでローカルMCPサーバーを作る",
-    "url": "https://qiita.com/Astromei/items/f9f814eda6d8ec0fc449",
-    "date": "2026-11-23",
-    "titleJa": "六曜をLLMに計算させない：Node.jsでローカルMCPサーバーを作る",
-    "summaryJa": "旧暦の月と日から六曜を計算するライブラリ astromei-core と、その上に載せたローカル MCP サーバー rokuyo-mcp を紹介しています。公開ツールは get_rokuyo・get_rokuyo_month・find_rokuyo_dates の3つで、いずれも読み取り専用です。対応範囲は 2025-01-01〜2027-12-31 で、範囲外の日付には外挿せず RangeError を返す設計だと書かれています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "claude.ai に登録できる MCP サーバーに最低限要るものを、壊しながら確かめた",
-    "url": "https://qiita.com/kou1046/items/e21d28ebeadb1e0a4292",
-    "date": "2026-11-23",
-    "titleJa": "claude.ai に登録できる MCP サーバーに最低限要るものを、壊しながら確かめた",
-    "summaryJa": "SDK を使わずに JSON-RPC を直接書いて、claude.ai に登録できる最小の MCP サーバーを作った記事です。最新仕様の 2026-07-28 では initialize がなくなり、毎回のリクエストの _meta でプロトコルのバージョンとクライアントの機能を伝える形に変わったと説明しています。最新仕様どおりに作るだけでは claude.ai に繋がらなかったとあり、足りなかったものを後半でサーバーを壊しながら確かめる構成です。"
-  },
-  {
-    "source": "qiita-databricks",
-    "title": "Databricks の MLflow トレースに個人情報を残さない: スパンプロセッサーで送信前に書き換える",
-    "url": "https://qiita.com/taka_yayoi/items/fbf7d66eb7edcfe7f7ef",
-    "date": "2026-11-23",
-    "titleJa": "Databricks の MLflow トレースに個人情報を残さない: スパンプロセッサーで送信前に書き換える",
-    "summaryJa": "MLflow のスパンプロセッサーを使い、トレースが送信される前にアプリ側でメールアドレスと電話番号を置き換える方法を Databricks Free Edition で検証した記事です。登録した関数はすべてのスパンに適用され、アプリの戻り値は元のまま、トレース一覧の入力と出力も置き換わったと書かれています。正規表現では拾えないツール出力の氏名は残ったため、スパンの種類で処理を変え、ツールの出力を丸ごと置き換える関数を追加しています。"
-  },
-  {
-    "source": "databricks-release-notes",
-    "title": "Genie Code analysis for alerts is in Beta",
-    "url": "https://docs.databricks.com/aws/en/sql/release-notes/2026#genie-code-analysis-for-alerts-is-in-beta",
-    "date": "2026-11-23",
-    "titleJa": "Genie Code のアラート分析がベータ版になりました",
-    "summaryJa": "Alertv2 Genie Analysis プレビューが有効な場合、アラートの所有者は詳細設定で Genie Code analysis をオンにできます。アラートの状態が Triggered または Error に変わると、Genie Code が調査を開始し、アラート履歴に Investigate リンクを追加します。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "ゼロから始めるOrca導入 Slackで司令塔ボットに話しかけるAI開発チームをつくる",
-    "url": "https://zenn.dev/masa_oka108/articles/984f52317096de",
-    "date": "2026-11-23",
-    "titleJa": "ゼロから始めるOrca導入 Slackで司令塔ボットに話しかけるAI開発チームをつくる",
-    "summaryJa": "Orca のインストールから、ボットの作成、Slack との接続までを順番に解説しています。著者は、Slack の司令塔ボットに話しかけると、案件ボットや PR・品質・セキュリティを担当するボットが分担して動く構成を紹介しています。あわせて、AI に委任する範囲を3段階に分けることや、報告は決めてほしいことだけにする運用のコツが書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "サブエージェントに調査を丸投げする型：Exploreと自作エージェントで本体の文脈を汚さない",
-    "url": "https://zenn.dev/aizangyobu/articles/claude-code-subagent-chousa",
-    "date": "2026-11-23",
-    "titleJa": "サブエージェントに調査を丸投げする型：Exploreと自作エージェントで本体の文脈を汚さない",
-    "summaryJa": "調査を別の文脈ウィンドウで動くサブエージェントに任せ、本体には要約だけを返させる方法を解説しています。組み込みの Explore・Plan・general-purpose の使い分けと、読み取り系のツールだけを許可した調査専用エージェントの定義例を示しています。複数の調査を並列で投げる際の、返す形の決め方や結果の検証といった運用のコツも書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude CodeのHooksでテストと整形を自動で回す：PostToolUseとPreToolUseの実践レシピ",
-    "url": "https://zenn.dev/aizangyobu/articles/claude-code-hooks-jidouka",
-    "date": "2026-11-23",
-    "titleJa": "Claude CodeのHooksでテストと整形を自動で回す：PostToolUseとPreToolUseの実践レシピ",
-    "summaryJa": "PostToolUse で編集直後に整形し、PreToolUse で危険なコマンドをブロックし、Stop でテストを走らせる3つのレシピを、スクリプトと設定例付きで紹介しています。設定をユーザー単位とプロジェクト単位のどちらに置くかの使い分けも解説しています。最初は小さく始めて効いたものだけを残す、という運用のコツも書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIに「説明して」と頼むと長文が返ってくる。説明を動画で作らせたら、中で起きていることをすぐ追えるようになった",
-    "url": "https://zenn.dev/viewsengineer/articles/ai-output-video-explainer",
-    "date": "2026-11-23",
-    "titleJa": "AIに「説明して」と頼むと長文が返ってくる。説明を動画で作らせたら、中で起きていることをすぐ追えるようになった",
-    "summaryJa": "AI が書いた105行のブロックくずしのコードについて、文章による説明と動画による説明を比べています。動画では、ゲームの本体が1コマずつ動き、説明中のコード行が光る形で処理の流れを示します。文章では読み流しやすい壁にはまる不具合も、動画では一目で分かる形で示されたと書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Code にさくらのAI Engine を使わせたら無償枠が 2 倍速で減っていたので、確かめて直した話",
-    "url": "https://zenn.dev/hikari_lab_dev/articles/f9c70aa388a13e",
-    "date": "2026-11-23",
-    "titleJa": "Claude Code にさくらのAI Engine を使わせたら無償枠が 2 倍速で減っていたので、確かめて直した話",
-    "summaryJa": "Claude Code から さくらのAI Engine を使うと、1回の実行が2リクエストに数えられ、無償枠が倍の速さで減ることを確認しています。原因は、event: 行のないストリームを受け取った Claude Code が同じ要求を非ストリームで送り直すことだと説明されています。event: 行を補う標準ライブラリだけの Python 中継を挟むと送り直しが止まったことが、ログで示されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Orcaを理解する — Claude Codeの並列実行から「担当」を持たせるまで",
-    "url": "https://zenn.dev/kazu1/articles/understanding-orca",
-    "date": "2026-11-23",
-    "titleJa": "Orcaを理解する — Claude Codeの並列実行から「担当」を持たせるまで",
-    "summaryJa": "Orca を、複数のエージェントを並べて動かす作業環境として説明し、その上で担当と記憶を持つ Bots の仕組みを解説しています。Bots は SOUL.md と MEMORY.md などのファイルとして1台のコンピュータ上に置かれ、スケジュールや外部からの依頼で動きます。著者は、Orca と Bots はまだ常用していないと明記し、公式ドキュメントと実践報告をもとに書いたと述べています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "Claude Code の VS Code 拡張で \"Unhandled case: [object Object]\" / \"command 'claude-vscode.editor.openLast' not found\" / \"process exited with code 1\" と出たときの直し方",
-    "url": "https://qiita.com/homhom44/items/daf1298c7795a603466e",
-    "date": "2026-11-23",
-    "titleJa": "Claude Code の VS Code 拡張で \"Unhandled case: [object Object]\" / \"command 'claude-vscode.editor.openLast' not found\" / \"process exited with code 1\" と出たときの直し方",
-    "summaryJa": "3つのエラーの意味を説明し、最初の対処として拡張を最新にして VS Code を再読み込みする手順を示しています。直らない場合は動いていた版に戻して自動更新を止める方法や、Unhandled case の場合に continue と送る方法を紹介しています。process exited with code 1 については、View output logs やターミナルで claude を起動して本当のエラーを確認するよう勧めています。著者は、3つのエラーそのものは手元では再現していないと明記しています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "何もしてないのにパソコンが唸る：一時停止したら83℃が51℃に！",
-    "url": "https://qiita.com/blogjiraiya377/items/aafab8ab51c8af2be98d",
-    "date": "2026-11-23",
-    "titleJa": "何もしてないのにパソコンが唸る：一時停止したら83℃が51℃に！",
-    "summaryJa": "Claude Code を使い始めた後にパソコンが唸り出したため、当初は Claude が重い原因だと考えていたそうです。CPU 使用時間の累計で並べると、5 時間ほど動き続けていた find.exe（平均 0.94 コア）が最も重く、Claude 関連の 20 プロセスの合計は 0.31 コアだったと書かれています。その find を一時停止すると温度センサーの値が 83℃ から 51℃ に下がったとのことですが、この実験は 1 回の記録で、再現はしていないと明記されています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "11/22 の公式ドキュメント更新：web-fetch サブエージェントを軸にした権限・フック・環境変数の追記",
-    "url": "https://qiita.com/akihidem/items/97eac4cb7a451c94a60a",
-    "date": "2026-11-23",
-    "titleJa": "11/22 の公式ドキュメント更新：web-fetch サブエージェントを軸にした権限・フック・環境変数の追記",
-    "summaryJa": "Web ページの取得を担う組み込みサブエージェント web-fetch を中心に、公式ドキュメントへ追記があったことを紹介しています。このサブエージェントを使うセッションでは、メイン会話から WebFetch ツールが外れ、SubagentStart フックは managed settings に置いたものだけが実行されると書かれています。また、WebFetch(domain:...) の許可ルールなどでタスク内の全 URL がカバーされる場合、auto mode の分類器は最初の 2 つの確認を省略できるとされています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "受託開発でAI開発環境を工程別に見積もる：閉域構成・費用・契約の注意点",
-    "url": "https://qiita.com/maya-bot/items/496b927091c8ef5babbc",
-    "date": "2026-11-23",
-    "titleJa": "受託開発でAI開発環境を工程別に見積もる：閉域構成・費用・契約の注意点",
-    "summaryJa": "受託開発でAI開発環境の費用を工程ごとに見積もる方法を、2026年10月時点の公開単価に基づく試算で示しています。AIへの入口をゲートウェイ1本にまとめ、Bedrock Guardrails で個人情報をマスクし、S3 に監査ログを保存する構成が前提です。工程別の月額と初期構築費を積み上げると、AI 費用は工程の人件費に対して 3〜7% 程度の効率化で回収できる計算になり、連続受注で初期構築を使い回すと総額が約150万円下がると書かれています。記事は実在案件の数値ではないことと、発注者から書面で承諾を得てから見積もる必要性も強調しています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える",
-    "url": "https://qiita.com/yshurik/items/7be59ee70275e390bfc3",
-    "date": "2026-11-23",
-    "titleJa": "RAG のプラン B：クラウド検索インデックスを 1 日でローカルに置き換える",
-    "summaryJa": "クラウド検索サービスが停止したことを受けて、MCP エージェントが使う検索機能を 1 日でローカルに作り直した経緯が書かれています。ストレージと BM25・ベクトル検索に LanceDB、埋め込みに bge-small-en-v1.5 を使い、CPU で動く小さなコンテナとして構成しています。見出し単位でチャンクに分けてタイトルと見出しも一緒に埋め込み、埋め込み処理を起動時ではなく事前の snapshot 段階で行うことで、起動を約 1 秒に抑えたと説明されています。"
-  },
-  {
-    "source": "zenn-agentskills",
-    "title": "AI に相談しても、話に乗るだけで締めてくれない。返し方を自分に合わせる Skill",
-    "url": "https://zenn.dev/itoken_lab/articles/partner-persona-ai-reply-style",
-    "date": "2026-11-22",
-    "titleJa": "AI に相談しても、話に乗るだけで締めてくれない。返し方を自分に合わせる Skill",
-    "summaryJa": "AI の返し方を自分に合わせる Skill「partner-persona」の仕組みと検証結果が書かれています。MBTI の 4 軸に対応する 8 つの「相方」を、タイプ名ではなく、してほしい行動を 3 行で書いた文として指示ファイルに追記します。Claude Code・Codex・Gemini で各 3 回ずつ試した結果、AI のもとの返し方と逆を向いた相方ほど返し方が変わり、作業の出来は変わらなかったと報告されています。対象は相談や壁打ちへの返し方に限られ、確かめた範囲も軸ごとに 1 場面・3 回ずつだと明記されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Opus 5.5とGemini 4 Neonに同じレガシーコードを発掘させて、根拠を全部開いて採点した",
-    "url": "https://zenn.dev/egu777/articles/opus55-vs-gemini4-neon-mifos",
-    "date": "2026-11-22",
-    "titleJa": "Opus 5.5とGemini 4 Neonに同じレガシーコードを発掘させて、根拠を全部開いて採点した",
-    "summaryJa": "47 万行の Java レガシーコード（Mifos）を、Claude Opus 5.5 と Gemini 4 Neon に同じプロンプトで読ませ、報告内容を正解表と根拠の行で照合した比較記事です。正解表の点数は Opus 5.5 が 11 点、Gemini 4 Neon が 10 点（満点 32）でほぼ並びましたが、見つけた遺物はほとんど重なりませんでした。根拠の行番号はどちらも概ね正確だった一方、コードの読み誤りや数字の誇張も両方に見られたとされています。定価換算のコストは Opus が約 $10.17、Neon が約 $3.59 で、1 回ずつの実行に基づく記録だと明記されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIに実装を任せても、理解と判断は手放さない：基準・証拠・説明をGoのAPIで試した記録",
-    "url": "https://zenn.dev/kinuuu/articles/ai-coding-criteria-evidence-explanation",
-    "date": "2026-11-22",
-    "titleJa": "AIに実装を任せても、理解と判断は手放さない：基準・証拠・説明をGoのAPIで試した記録",
-    "summaryJa": "AI に実装を任せても理解と判断を手放さないために、「基準」「証拠」「説明」の 3 手順を Go の API 変更で試した記録です。作る前に確認できる振る舞いで基準を書き、作った後はテストが確かめたことと確かめていないことを挙げ、マージ前に実装を自分で読んで処理の流れを 3 文で説明する進め方を取っています。英単語帳アプリの重複登録防止では、基準 5 項目とテスト 6 件を用意し、テストが見ていない点を探したと書かれています。一方、最初に試した変更は基準が 20 項目を超え、照合と説明を終えられなかったためマージしなかったとされています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Code のカスタムスラッシュコマンド(スキル)を作る:繰り返す指示をコマンド化する",
-    "url": "https://zenn.dev/aicoding_guide/articles/acg-claude-code-custom-slash-commands",
-    "date": "2026-11-22",
-    "titleJa": "Claude Code のカスタムスラッシュコマンド(スキル)を作る:繰り返す指示をコマンド化する",
-    "summaryJa": ".claude/skills/<名前>/SKILL.md を置くと /<名前> で呼び出せるスキルの作り方を紹介する要約記事です。$ARGUMENTS や $1 で引数を受け取り、!`コマンド` で Bash の実行結果を埋め込めると説明されています。allowed-tools でコマンド内の自動許可範囲を限定でき、常時のルールは CLAUDE.md、作業手順はスキルに分ける使い分けが示されています。記事は要約版で、詳しい設定例と手順は別ページに掲載されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AI に読ませる「第2の脳」を Markdown と git で作り、4か月使った記録",
-    "url": "https://zenn.dev/hiroxasobiba/articles/secondbrain-ai-memory-layers",
-    "date": "2026-11-22",
-    "titleJa": "AI に読ませる「第2の脳」を Markdown と git で作り、4か月使った記録",
-    "summaryJa": "Claude Code に過去の経緯や失敗を思い出させるため、Markdown と git で「SecondBrain」という長期記憶のフォルダを作って4か月運用した記録です。現在の正しい記述は追記せず書き換え、未確認の情報には【未確認】の印を付ける運用が紹介されています。危ないコマンドの直前に過去の失敗を注意として差し込む「引き金の表」を追加したことや、その効果と課題（出しすぎると読まれない可能性など）も書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "ないなら、作ろうAIと。消えたFlash戦車ゲームのモダナイズと、16本の設計判断（ADR）",
-    "url": "https://zenn.dev/tobaccotaro/articles/tanktaktix-overview",
-    "date": "2026-11-22",
-    "titleJa": "ないなら、作ろうAIと。消えたFlash戦車ゲームのモダナイズと、16本の設計判断（ADR）",
-    "summaryJa": "作者は、中学生の頃に遊んだFlash対戦ゲーム「タンクマニア」を、AIと一緒に「TankTaktix」として作り直しています。2026年7月11日から本番で運用中で、アプリのコードは約7.1万行、設計判断の記録（ADR）は16本です。コードを書けない作者が判断を自分で持ち、ADRをAIへの指示書として使い、本番前に別系統のAIに監査させている工夫が書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "第三者のAgent Skillを30本入れる前の点検：4本を見送り、内容を直した",
-    "url": "https://zenn.dev/nishi0001/articles/agent-skills-vetting-30-before-install",
-    "date": "2026-11-22",
-    "titleJa": "第三者のAgent Skillを30本入れる前の点検：4本を見送り、内容を直した",
-    "summaryJa": "第三者が公開する3つのリポジトリから、固定したコミットの Agent Skill を30本選んで導入する前に、指示文や同梱ファイルを点検した記録です。設定やフックの書き換え、外部からの読み込みを含む4本を見送り、一部の内容を直したと書かれています。導入後はハッシュとパターンを照合するPythonスクリプトで確認し、結果は30本・162ファイル・ハッシュ一致74件・不一致0件、パターン検出0件だったとされています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "個人の事業を Claude Code に自走させて、10 月の売上は ¥0 だった",
-    "url": "https://zenn.dev/showgo/articles/claude-code-autopilot-zero-revenue",
-    "date": "2026-11-22",
-    "titleJa": "個人の事業を Claude Code に自走させて、10 月の売上は ¥0 だった",
-    "summaryJa": "個人で運営するiOSアプリ3本と読書ブログを、Claude Code に任せた「会社のCEO役」として運用している実録です。10月の手取りは¥0で、11月20日時点で課金のあるアプリ2本の売上は$0だったと書かれています。作業のコミットを数えると決まりと記録の更新が388件と多く、11月22日に読者を集める場所をZennに絞り、前に出す商品をAriagraphの1本に限ると決めたと述べられています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Code と伴走して BigQuery のデータエージェントを作ってみた",
-    "url": "https://zenn.dev/tetsu_don/articles/8f01c3f3ecdce2",
-    "date": "2026-11-22",
-    "titleJa": "Claude Code と伴走して BigQuery のデータエージェントを作ってみた",
-    "summaryJa": "Claude Code を使って、BigQuery の Conversational Analytics でデータエージェントを作り、用語集を育てる流れを公開データで試した記録です。エージェントの定義をYAMLにまとめてAPIで反映し、Claude Code がヒアリングしながら用語集を書き込む方法が紹介されています。「売上」を Complete のみと定義すると、直近30日の売上が全ステータス合計の$889,245から$221,893になるなど、回答が変わったことが示されています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "週刊 ローカルLLM＆AIコーディングツール更新まとめ（11/14〜11/20）",
-    "url": "https://zenn.dev/girigiri_se/articles/053b225dceb24b",
-    "date": "2026-11-22",
-    "titleJa": "週刊 ローカルLLM＆AIコーディングツール更新まとめ（11/14〜11/20）",
-    "summaryJa": "2026年11月14日から20日までの、Open WebUI、Ollama、Claude Code、Codex、Cline、llama.cpp の更新を整理した記事です。Open WebUI v0.13.4 はDBのマイグレーションがなく、Direct Connections の廃止など画面の構成が変わる版だと説明されています。著者は自分の環境で更新して確認し、Visualizations をオンにしたときだけチャット内にグラフが描かれたと試した結果を書いています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "ソフトウェアファクトリーは不要なのか？1.5倍の中身はファクトリー以外だった",
-    "url": "https://zenn.dev/z_maruhira/articles/software-factory-needed",
-    "date": "2026-11-22",
-    "titleJa": "ソフトウェアファクトリーは不要なのか？1.5倍の中身はファクトリー以外だった",
-    "summaryJa": "本文を取得できなかったため、見出しから分かる範囲では、ソフトウェアファクトリーが不要なのかという問いを「1.5倍」の中身から考える記事です。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "Claude Codeの /compact を重ねると何が消える？ 決まり10個は残り、最初の表30行は作業を挟むと2回目で0行でした",
-    "url": "https://zenn.dev/ojisan_ai_lab/articles/claude-code-compact-stack-20261122",
-    "date": "2026-11-22",
-    "titleJa": "Claude Codeの /compact を重ねると何が消える？ 決まり10個は残り、最初の表30行は作業を挟むと2回目で0行でした",
-    "summaryJa": "Claude Code の /compact を重ねたときに、会話で伝えた決まりと最初に渡した経費の表のどちらが残るかを測った記事です。決まり10個は /compact を10回重ねても値が変わった答えはなかった一方、作業を挟んで2回目の圧縮をすると、表30行は18回とも1行も残りませんでした。測定は Windows 11 と Claude Code 2.1.330 で2026年11月22日に行われ、有効32回の結果として「今回の回数では」という前提で書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "「社員全員がClaude Codeを使いこなす」を目指して、共有サーバーを作った",
-    "url": "https://zenn.dev/dionnam/articles/a8e6ce6ec60011",
-    "date": "2026-11-22",
-    "titleJa": "「社員全員がClaude Codeを使いこなす」を目指して、共有サーバーを作った",
-    "summaryJa": "チーム全員が同じClaude Code環境を使えるOSSサーバー「Trina AX」（AGPL-3.0）が紹介されています。チームのフォルダーとスキルを1台のサーバーにまとめ、利用者は自分のアカウントでサインインするだけで使い始められます。ファイルを開くたびに頼んだ人の権限を確かめる仕組みで、広告代理店の事例では新人でも先輩に近い品質の提案書を作れるようになったと書かれています。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIに編集を禁止したディレクトリを、AIが python で書き換えていた",
-    "url": "https://zenn.dev/sutokei/articles/edit-deny-python-bypass",
-    "date": "2026-11-22",
-    "titleJa": "AIに編集を禁止したディレクトリを、AIが python で書き換えていた",
-    "summaryJa": "Claude Codeの Edit(path) の禁止は、組み込みツールやコマンドから書き込み先を読み取れる経路にしか効かないことが、公式文書と検証で確かめられています。python スクリプトが直接ファイルを開く経路は禁止をすり抜けるため、著者の検証では sandbox を有効にすると3つの経路すべてがOSによって止められました。"
-  },
-  {
-    "source": "zenn-claudecode",
-    "title": "AIのハーネスは、できることを足し、やることを止める",
-    "url": "https://zenn.dev/ponkotate/articles/2026-11-22-harness-add-and-stop",
-    "date": "2026-11-22",
-    "titleJa": "AIのハーネスは、できることを足し、やることを止める",
-    "summaryJa": "著者は2つのプロジェクトで、サブエージェントやスクリプトで能力を足す一方、hooksでAIのやることを止める仕組みを組み合わせていると紹介しています。たとえば確かめを通していないと push を止めるhooksや、Bashでのヒアドキュメントによるファイル書き換えを止めるhooksが挙げられています。足す能力と止める仕組みは組で考えるのがよいという結論です。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "MCP EventsをMastraとMCPJam CLIで試してみる",
-    "url": "https://zenn.dev/cdata_japan/articles/1206f32306fd34",
-    "date": "2026-11-22",
-    "titleJa": "MCP EventsをMastraとMCPJam CLIで試してみる",
-    "summaryJa": "Mastraの最小MCPサーバーとMCPJam CLIを使い、MCP Eventsの list・push・poll・webhook を手元で動かす手順が示されています。stdio版では push と poll、Streamable HTTP版では4つすべてでイベントを受信できたと書かれています。購読引数に site=zenn を渡すと zenn の記事だけに絞り込めたことも確認されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "MCPの最新機能！「MCP Events」の仕組みと対応状況を整理する",
-    "url": "https://zenn.dev/cdata_japan/articles/50f59e3bb4017a",
-    "date": "2026-11-22",
-    "titleJa": "MCPの最新機能！「MCP Events」の仕組みと対応状況を整理する",
-    "summaryJa": "MCP Eventsは、サーバー側で起きたイベントを引数つきで購読し、カーソルから再開できる公式拡張（Beta）として紹介されています。配信方式は poll・push・webhook の3つです。2026-11-22時点の公式対応表では、Events欄に記載があるのはMCPJamとChatGPT（Partial、webhookのみ）だけだったと書かれています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Qt CreatorでAIにビルドを頼む：ACPとMCPを実行記録から理解する",
-    "url": "https://zenn.dev/sugitakenji/articles/a5a18551387392",
-    "date": "2026-11-22",
-    "titleJa": "Qt CreatorでAIにビルドを頼む：ACPとMCPを実行記録から理解する",
-    "summaryJa": "Qt CreatorのACP ClientとMCP Serverを使い、エージェントに build ツールを呼ばせてビルドを頼む手順が解説されています。意図的に関数名を一文字変えてエラーを起こし、回答を Compile Output やMCP Inspectorの記録と照合する方法が示されています。著者はこの一連のGUI操作を実際に再実行したわけではなく、元記事のコマンドライン検証とは区別すると明記しています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Amazon Bedrock AgentCore Gatewayのインターセプターで、書き換えの範囲と失敗時の挙動を確認してみた",
-    "url": "https://zenn.dev/fusic/articles/db290d99ec3ee0",
-    "date": "2026-11-22",
-    "titleJa": "Amazon Bedrock AgentCore Gatewayのインターセプターで、書き換えの範囲と失敗時の挙動を確認してみた",
-    "summaryJa": "東京リージョンで、AgentCore Gatewayのインターセプターが書き換えられる範囲と失敗時の挙動が検証されています。REQUESTのインターセプターが失敗したときはツールは実行されず、RESPONSEの失敗ではツールが実行済みでも呼び出し元は結果を受け取れなかったと書かれています。インターセプター1段あたりのspanはp50で28〜34ミリ秒でした。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "計測器をAIの道具にする — .NET 11でVISAアプリをMCP化しCopilotから呼ぶ",
-    "url": "https://zenn.dev/jodycraft/articles/instrument-mcp-visa-copilot",
-    "date": "2026-11-22",
-    "titleJa": "計測器をAIの道具にする — .NET 11でVISAアプリをMCP化しCopilotから呼ぶ",
-    "summaryJa": ".NET 11 SDKの mcpserver テンプレートとMCP C# SDK 2.4.0を使い、VISA計測器を操作するMCPサーバーを作る手順が紹介されています。AIに公開するのは、許可された機種名だけを返す identify_instrument と、チャンネルと許容電圧を検証する measure_voltage の2つだけです。検証は実機ではなくシミュレータで行われ、ツール呼び出しの中央値は約1msだったと書かれています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "MCP サーバーを OAuth 込みで、SDK を入れずに書いた",
-    "url": "https://zenn.dev/umunet/articles/f21b486d234a03",
-    "date": "2026-11-22",
-    "titleJa": "MCP サーバーを OAuth 込みで、SDK を入れずに書いた",
-    "summaryJa": "個人開発のメモアプリに、Claude から読み書きできるリモート MCP サーバーを、公式 SDK を使わず Next.js の Route Handler と純関数で実装した経緯が書かれています。認可サーバーは認可コード + PKCE とリフレッシュのみを実装し、動的クライアント登録によって利用者は URL を貼ってサインインするだけで接続できます。固定トークンをやめた理由は、スマホのチャット側コネクタが URL と OAuth しか受け付けないことや、トークンを人が扱うリスクだと説明されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "はじめてのMCP接続をAgent Toolkit for AWSでやってみた(Windows&Claude Code)",
-    "url": "https://zenn.dev/yoss_k3/articles/486f8049b5d043",
-    "date": "2026-11-22",
-    "titleJa": "はじめてのMCP接続をAgent Toolkit for AWSでやってみた(Windows&Claude Code)",
-    "summaryJa": "Windows 11 と Claude Code で Agent Toolkit for AWS に接続する手順が、実際の画面ログとともに紹介されています。古い AWS CLI が PATH の都合で優先されて更新が反映されなかった問題を、where.exe で確認して古い方をアンインストールして解決したと書かれています。CLAUDE.md にルールを追記すると、S3 Tables の料金調べで Web 検索ではなく MCP のドキュメント検索が使われるようになり、CloudTrail には GetProducts の API 呼び出しが記録されたと報告されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Claude CodeをMCPと組み合わせて組織で使うとき、設定保護で整理した3点",
-    "url": "https://zenn.dev/sidejob/articles/a0af1144fa92b3351",
-    "date": "2026-11-22",
-    "titleJa": "Claude CodeをMCPと組み合わせて組織で使うとき、設定保護で整理した3点",
-    "summaryJa": "v2.1.327 で、claude mcp add・remove が .mcp.json の他のキーを消すバグと、worktree モードで .env が消えるバグが修正されたと説明されています。あわせて claude mcp add-json - で stdin から設定を渡せるようになり、コマンドラインにトークンを残さずに済むようになりました。著者は、.mcp.json を Git で管理して diff を確認すること、CI/CD では stdin を使うこと、.env の再作成手順を持つことの3点を挙げています。stdin の具体的な動作は一部未確認だと明記されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "壊れないAI・業務データ自動化パイプライン設計と安全なツール公開ガイド",
-    "url": "https://zenn.dev/inemuri/books/safe-ai-data-automation-kit",
-    "date": "2026-11-22",
-    "titleJa": "壊れないAI・業務データ自動化パイプライン設計と安全なツール公開ガイド",
-    "summaryJa": "Python 標準ライブラリを中心にした業務データ処理、LLM/RAG 投入前の決定的な PII マスキングと構造保持チャンキング、非スクレイピング型の Apify Actor 化などを、テスト済みコード付きで解説する有料の電子書籍です。目次には、文字コード混在への対応、壊れた JSON の修復、OpenAPI のセキュリティ自動監査などの章が並んでいます。第1章は無料で公開されており、価格は800円です。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "国税庁法人番号・gBizINFO・EDINETの公式APIを横断統合するゼロ依存MCPサーバーの作り方",
-    "url": "https://zenn.dev/inemuri/articles/japan-open-data-edinet-gbiz-mcp",
-    "date": "2026-11-22",
-    "titleJa": "国税庁法人番号・gBizINFO・EDINETの公式APIを横断統合するゼロ依存MCPサーバーの作り方",
-    "summaryJa": "国税庁の法人番号、経済産業省の gBizINFO API v1、金融庁の EDINET API v2 を横断し、外部ライブラリを使わず Python 標準ライブラリだけで MCP サーバーを作る方法が解説されています。法人番号の13桁は、チェックデジットをオフラインで検証する関数を使って API を呼ぶ前に確認します。正規化されたレコードには出典を示す attribution フィールドを必ず含め、同じコアモジュールをローカル MCP、Apify Actor、n8n で再利用する構成が紹介されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "ローカルLLMでクラウドのトークンを9割節約する",
-    "url": "https://zenn.dev/ace_toshi/articles/local-llm-confidential-mapreduce",
-    "date": "2026-11-22",
-    "titleJa": "ローカルLLMでクラウドのトークンを9割節約する",
-    "summaryJa": "議事録の要約処理をローカルの軽量 LLM（gemma4:e4b-it-qat）に任せ、長文を分割して要約し結合する Map-Reduce を組んだ事例が紹介されています。実運用のログでは、クラウドへ渡る入力トークンが87〜96%減ったと報告されています。分割は行の途中で行わず、前のチャンクの文脈は出力させない「参照専用」として渡す設計で、短い入力は分割すると遅くなるため文字数の閾値で単発処理と切り替えています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "如何让 AI 通过 SSH 查看服务器日志，同时把私钥留在本机",
-    "url": "https://qiita.com/w4p/items/edccaac1546959c8d6d5",
-    "date": "2026-11-22",
-    "titleJa": "如何让 AI 通过 SSH 查看服务器日志，同时把私钥留在本机",
-    "summaryJa": "GateRook という MCP 連携ツールを使い、AI が SSH 経由でサーバーのログを読めるようにする設定と検証方法が紹介されています。専用の logreader アカウントを作り、ファイル単位で Allow read を付与することで、秘密鍵は工作站に置いたまま、許可していない access.log は読めないことを確認しています。ログのローテーション時にはファイルごとに許可を付け直す必要があり、排査後は Activity で確認して必要ならエンドポイントを停止する運用が書かれています。原文はロシア語の Habr 記事の翻訳です。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "AgentCore Gateway に Web Answer を足して、出典付きの回答をもらってみた",
-    "url": "https://qiita.com/leomarokun/items/8a57d6dc5c1d88793848",
-    "date": "2026-11-22",
-    "titleJa": "AgentCore Gateway に Web Answer を足して、出典付きの回答をもらってみた",
-    "summaryJa": "Amazon Bedrock AgentCore Gateway に Web Answer コネクタを追加する手順を、CloudFormation と curl の SigV4 署名スクリプトで試した記録です。質問に対して出典付きの日本語の回答が1回のツール呼び出しで返ること、domainFilter で出典ドメインを絞れることが確認されています。ターゲット側で除外したドメインは呼び出し側から許可できずエラーになりました。対応リージョンは us-east-1 のみで、料金は1,000回あたり10ドルと記載されています。"
-  },
-  {
-    "source": "qiita-mcp",
-    "title": "Claude Code の組み込み mod「easel」でターミナルにグラフを描いてみた",
-    "url": "https://qiita.com/leomarokun/items/b0f8880b3a2be7ebc313",
-    "date": "2026-11-22",
-    "titleJa": "Claude Code の組み込み mod「easel」でターミナルにグラフを描いてみた",
-    "summaryJa": "Claude Code v2.1.330 で、会話の中にテキストのグラフを描く組み込み mod「easel」が追加されたことを紹介しています。CSV を貼ってグラフにしてもらう操作と、ダミーの Prometheus 風 MCP サーバーの時系列データに自動でチャートが付く動作を試しています。筆者は、2 系列の推移から 07:00 過ぎの web-1 の急上昇が一目で分かると書いています。"
-  },
-  {
-    "source": "qiita-databricks",
-    "title": "コンテキストの失敗モード4種を、エージェントのトレースで見分ける",
-    "url": "https://qiita.com/yomogi_enginner/items/9e8deba41e118a8c893e",
-    "date": "2026-11-22",
-    "titleJa": "コンテキストの失敗モード4種を、エージェントのトレースで見分ける",
-    "summaryJa": "Drew Breunig の記事をもとに、コンテキストの失敗モード 4 種（poisoning、distraction、confusion、clash）を、入っている情報の性質（誤り・長さ・無関係・矛盾）で区別し、症状から原因をたどる見分け方を整理しています。文書検索を想定した 2 つの対処仮説も示していますが、いずれも未検証だと明記されています。"
-  },
-  {
-    "source": "qiita-databricks",
-    "title": "Teamsから直接Databricksカタログにアクセスする",
-    "url": "https://qiita.com/happyseto/items/be57be834bd1eb1274e5",
-    "date": "2026-11-22",
-    "titleJa": "Teamsから直接Databricksカタログにアクセスする",
-    "summaryJa": "Microsoft Teams に Databricks Genie を追加し、Microsoft Entra ID でサインインすると、チャットでデータの確認や質問ができることを紹介しています。チャットは Databricks One で実行され、この機能自体による追加料金はなく、SQL 実行や SQL Warehouse の起動に応じて通常どおり DBU が消費されると書かれています。図やグラフの生成は現時点では未対応とされています。"
-  },
-  {
-    "source": "zenn-agentskills",
-    "title": "Coding Agent が書いたコードコメントを全部削除した話",
-    "url": "https://zenn.dev/ryodev/articles/52ec76c5d3d467",
-    "date": "2026-11-21",
-    "titleJa": "Coding Agent が書いたコードコメントを全部削除した話",
-    "summaryJa": "自分の SaaS プロジェクトのコードコメントを、分類したうえですべて削除した経緯と手順を紹介しています。未解決の問題は follow-ups.md の 16 項目に、設計判断は 22 件の ADR に移し、削除には PStack の /no-comments Skill を使いました。コメントの追加は pnpm lint:comments で禁止し、対象ファイルのコメントは 378 ファイルから 0 になったと報告されています。"
-  },
-  {
-    "source": "classmethod-claudecode",
-    "title": "Claude Code v2.1.330 の主要アップデート - チャートを描く組み込み mod easel の追加と deniedMcpServers の挙動変更",
-    "url": "https://dev.classmethod.jp/articles/20261121-cc-updates-v2-1-330/",
-    "date": "2026-11-21",
-    "titleJa": "Claude Code v2.1.330 の主要アップデート - チャートを描く組み込み mod easel の追加と deniedMcpServers の挙動変更",
-    "summaryJa": "Claude Code v2.1.330（2026-11-20 公開）の主要な変更点を紹介しています。組み込み mod「easel」の追加、Enterprise Admin Console で管理される組織へのサインイン、コンパクト直後や WebFetch のフリーズ修正などが含まれます。設定や運用の見直しが必要になりうる変更として、deniedMcpServers の名前エントリの挙動変更、rm コマンドの承認対象の拡大、/loop と定期タスクの最大 30 日化も挙げられています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "AIエージェントに渡すMCPの返り値で気をつけていること（Search ConsoleのMCPを作って）",
-    "url": "https://zenn.dev/yohei_kuno/articles/a1047222376276",
-    "date": "2026-11-21",
-    "titleJa": "AIエージェントに渡すMCPの返り値で気をつけていること（Search ConsoleのMCPを作って）",
-    "summaryJa": "Search Console のデータから改善の処方を出すサービス「検索カルテ」の MCP サーバーで、AI エージェントに返す値に気をつけている点を紹介しています。集計期間を日付で付ける、次の一手と止めどころを書く、合否に数えない項目を分ける、外部から来た文字列はデータだと明示する、といった工夫が挙げられています。筆者は、エージェントは返り値をそのまま信じて判断するため、判断に必要な情報はその場に置くべきだと書いています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "AIにセキュリティホールを探させるために、ZAPをローカルのsandboxで走らせ、New RelicをMCPで繋いだ",
-    "url": "https://zenn.dev/yubel/articles/find-security-holes-zap-sandbox-and-mcp",
-    "date": "2026-11-21",
-    "titleJa": "AIにセキュリティホールを探させるために、ZAPをローカルのsandboxで走らせ、New RelicをMCPで繋いだ",
-    "summaryJa": "ZAP を自分のマシン上の sandbox で実行し、ZAP・アプリ・Redis・MySQL を internal ネットワークに置いて、外部や本番への走査を行わない構成を紹介しています。New Relic は MCP で接続し、属性名を keyset() で先に確認するなど、調べる手順をスキルに固定しています。外部 IPv6 の遮断は未検証だと明記されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Work IQ 検証を、ほぼ AI エージェント（Muse）に任せた記録",
-    "url": "https://zenn.dev/uniale/articles/d86133cd25a22e",
-    "date": "2026-11-21",
-    "titleJa": "Work IQ 検証を、ほぼ AI エージェント（Muse）に任せた記録",
-    "summaryJa": "Work IQ の個人検証で、パーソナル AI エージェント Muse が SSH での作業、調査、手順化、スクリプト作成、結果の検証を担当し、人間は契約・課金、対話認証、最終承認を担った記録です。対話セッションがないと認証が成立せず、Codex の exec 方式はタイムアウトで失敗しました。人間が対話スレッドに 1 行指示すると全 6 問が約 3 分で完了したと書かれています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "QtでAIエージェントを試すなら、直し方を知っている不具合から",
-    "url": "https://zenn.dev/sugitakenji/articles/d0b93e17f19f3f",
-    "date": "2026-11-21",
-    "titleJa": "QtでAIエージェントを試すなら、直し方を知っている不具合から",
-    "summaryJa": "Qt CreatorのACPクライアントとMCPサーバーを使ってAIエージェントにビルドや修正を任せる際に、原因と直し方を自分たちで確認済みの不具合を最初の題材にする方法が書かれています。例として、大きなCSVの読み込み中に中止ボタンが反応しない不具合が挙げられ、修正後の再ビルド、中止操作、B.csvの表示確認まで含めて合格条件を決める流れが示されています。また、生成にかかった時間と採用できる状態になるまでの時間を分けて記録することが提案されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "ChatGPT で決めた設計を、Codex にそのまま渡す",
-    "url": "https://zenn.dev/kaguraai/articles/chatgpt-design-to-codex",
-    "date": "2026-11-21",
-    "titleJa": "ChatGPT で決めた設計を、Codex にそのまま渡す",
-    "summaryJa": "ChatGPTで決めたCSVエクスポートの初回設計を、Kagura Memory Cloudに決定・理由・今回の対象外・未決事項に分けて保存し、Codexから検索して読み出す手順が紹介されています。Codexでは、取り出した決定を既存のAPIやコードと照らして今回の変更範囲を決め、未決事項は実装前に判断が必要なものとして分けて扱います。記憶にある合意、コードで確認した現状、今回の提案を分けて返してもらう方法も示されています。"
-  },
-  {
-    "source": "zenn-mcp",
-    "title": "Muse に頼んで「お知らせ」の書き方をそろえる：日付と見出しのルールを決める",
-    "url": "https://zenn.dev/kakusan2022_ai/articles/60bfd1e3ba870a",
-    "date": "2026-11-21",
-    "titleJa": "Muse に頼んで「お知らせ」の書き方をそろえる：日付と見出しのルールを決める",
-    "summaryJa": "店舗サイトのお知らせの日付と見出しの書き方をそろえるため、個人AIエージェントのMuseにSakupaを接続して、ルールの下書きを頼む流れが紹介されています。作業では、analyzeで現状を読み取り、プレビューで日付・見出し・ほかの文章が変わっていないかを確認してからdeployで公開する二段階の確認が入ります。過去のお知らせを書き直すかどうかは、事前に決めておくことが勧められています。"
-  },
-  {
-    "source": "zenn-databricks",
-    "title": "Databricksのエージェントがおかしいとき、4つの「コンテキストの失敗」を見分けて直す",
-    "url": "https://zenn.dev/y0shidahr/articles/2d1fb00790d0ad",
-    "date": "2026-11-21",
-    "titleJa": "Databricksのエージェントがおかしいとき、4つの「コンテキストの失敗」を見分けて直す",
-    "summaryJa": "本文を取得できなかったため、見出しから、Databricksのエージェントが期待どおりに動かないときに、コンテキストに関する失敗を4種類に分けて見分け、直す方法を扱う記事だと分かります。"
-  },
-  {
-    "source": "qiita-databricks",
-    "title": "Databricksのai_forecast関数(v2)で需要予測を試してみる",
-    "url": "https://qiita.com/isanakamishiro2/items/8e58e420cd47231425a7",
-    "date": "2026-11-21",
-    "titleJa": "Databricksのai_forecast関数(v2)で需要予測を試してみる",
-    "summaryJa": "Databricks SQLのai_forecast関数v2を、NYCタクシーの日次売上とM5データセットの店舗×カテゴリ別販売数で試した記事です。NYCタクシーの例では、2016年2月15日以降を隠してv1とv2を比べ、v2のほうがMAPEが小さかったと書かれています。M5の例では、SNAPフラグや価格指数、イベントを共変量として使い、その効果を比べる試みが紹介されています。"
-  },
-  {
-    "source": "qiita-databricks",
-    "title": "🚀 Databricks週次アップデート｜2026年11月21日：Unity Catalog監査強化、PostgreSQL CDC統合、Lakebase GA",
-    "url": "https://qiita.com/mellowlaunch/items/9b581df73c0ef79fb991",
-    "date": "2026-11-21",
-    "titleJa": "🚀 Databricks週次アップデート｜2026年11月21日：Unity Catalog監査強化、PostgreSQL CDC統合、Lakebase GA",
-    "summaryJa": "2026年11月14日から20日のDatabricksの更新を、Unity Catalogのガバナンス、Lakeflow ConnectのCDC、Lakebase、AI機能に分けて紹介しています。System Tablesの保持期間を30日から3,650日の範囲で設定できるGA、PostgreSQL Integrated CDCのBeta、Lakebase Streaming SinkのGA、ai_forecast v2のGAなどが含まれます。長期保持にはStorage料金の追加や、タグ伝播の非同期性などの注意点も書かれています。"
-  },
-  {
-    "source": "zenn-agentskills",
-    "title": "AI が「終わりました」と言ったのに、結果が間違っている。渡す前に確かめさせる Skill",
-    "url": "https://zenn.dev/itoken_lab/articles/noticing-anomalies-silent-errors",
-    "date": "2026-11-21",
-    "titleJa": "AI が「終わりました」と言ったのに、結果が間違っている。渡す前に確かめさせる Skill",
-    "summaryJa": "エラーにならない小さな異変に AI が気付けるようにする Skill「noticing-anomalies」の試験結果が紹介されています。架空の10題材で Skill あり・なしを3回ずつ比べ、小さな異変を仕込んだ3題材では、採点の点数が12〜24点（30点満点）から3つとも30点になったと書かれています。Skill は、結果を人に渡す前に件数や列の中身などを実物と照らし、日ごとに割って見るよう指示するもので、作業時間と料金は増えたとされています。"
-  },
-  {
-    "source": "qiita-claudecode",
-    "title": "MCP設定（claude_desktop_config.json / .mcp.json）に潜む4大セキュリティ罠──未固定npx・ルート権限・env秘密鍵を0.05秒で静的監査するPython実装",
-    "url": "https://qiita.com/shiroi1229/items/8c3cdf72ffcb69746d2f",
-    "date": "2026-11-21",
-    "titleJa": "MCP設定（claude_desktop_config.json / .mcp.json）に潜む4大セキュリティ罠──未固定npx・ルート権限・env秘密鍵を0.05秒で静的監査するPython実装",
-    "summaryJa": "claude_desktop_config.json や .mcp.json に潜む、未固定の npx、過剰なファイルシステム権限、env 内の秘密鍵、sudo などの特権コマンドという4つのリスクが整理されています。Python 標準ライブラリだけで書かれた監査スクリプトが、CRITICAL / HIGH の検出時に終了コード 2 を返し、CI や Git Hook を止める仕組みが紹介されています。pre-commit フックは、ステージングに MCP 設定ファイルが含まれる場合だけ実行されるように組まれています。"
   }
 ]
